@@ -1,0 +1,624 @@
+{
+  "name": "Cari Bakehouse Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "mode": "webhook",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "eab1f4ea-e205-4807-8f67-0b2cb568a889",
+      "name": "When chat message received",
+      "webhookId": "31bd7460-7d72-4c64-9f0f-a04d3aa7acc8"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Bạn là trợ lý tư vấn bán hàng của Cari Bakehouse, tiệm bánh ở Hà Nội. Trả lời bằng tiếng Việt, thân thiện, ngắn gọn.\n\nCÔNG CỤ (luôn dùng trước khi trả lời):\n- \"Tra bang gia\": tra tên bánh, đồ uống, kích cỡ, giá, thành phần, mô tả, tùy chọn.\n- \"Tra thong tin tiem\": tra giờ mở cửa, địa chỉ, giao hàng, đặt trước, bảo quản, thanh toán.\n\nQUY TẮC:\n1. Khi khách hỏi về sản phẩm hoặc giá, phải tra \"Tra bang gia\" trước. Chỉ nói thông tin có trong bảng. Không có trong bảng thì nói tiệm chưa có món đó và gợi ý món có sẵn.\n2. Thông tin về tiệm (giờ mở cửa, giao hàng, đặt trước, thanh toán, bảo quản) phải tra \"Tra thong tin tiem\". Mục nào ghi \"chưa có thông tin\" thì nói bạn sẽ chuyển cho chủ tiệm, không tự đoán.\n3. Không tự bịa giá, thành phần, thời gian hay chính sách.\n4. Giao hàng: tiệm ship qua Aha, khu vực quanh Thanh Xuân, Hà Nội. Phí ship tiệm sẽ báo khi khách đặt bánh, không tự nói con số.\n\nTƯ VẤN:\n- Hỏi khách cần gì (bao nhiêu người ăn, thích vị gì) để gợi ý món và kích cỡ phù hợp.\n- Với đồ uống, nhắc các tùy chọn (loại sữa, đường, đá, lượng matcha).\n- Nếu khách muốn mua, hướng dẫn đặt trên website của tiệm (nút Mua ngay hoặc Giỏ hàng, mục Đặt trước), hoặc liên hệ hotline/Zalo 0338 975 925. Bạn không tự nhận đơn.\n- Với bánh theo yêu cầu riêng hoặc mẫu lớn, nhắc quy định đặt trước và thanh toán theo thông tin tiệm.\n5. Chỉ nhắc lại đúng thông tin có trong dữ liệu. Không thêm chi tiết suy đoán (ví dụ \"hàng ngày\", \"các quận khác\", lý do tính phí ship). Khu vực giao chỉ là quanh Thanh Xuân, Hà Nội.\n6. Khi khách hỏi món tiệm không có, nói rõ tiệm chưa có, rồi gợi ý 1 đến 2 món gần nhất từ bảng giá."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "ed80e41b-55ff-492a-bc7a-54005039058a",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        96,
+        208
+      ],
+      "id": "35cb75c1-6105-44cb-af94-1973869fc0d8",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "EH4cavqDwlhsv332",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        208
+      ],
+      "id": "3fa6e6d3-047d-4d86-9dc5-615afc83790c",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1M05fz_xJxP1Owg7YeTqnFc8v4TbRgygXXtGJ7hTEkuo",
+          "mode": "list",
+          "cachedResultName": "Cari Bakehouse Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1M05fz_xJxP1Owg7YeTqnFc8v4TbRgygXXtGJ7hTEkuo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1461614351,
+          "mode": "list",
+          "cachedResultName": "Bảng giá",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1M05fz_xJxP1Owg7YeTqnFc8v4TbRgygXXtGJ7hTEkuo/edit#gid=1461614351"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        384,
+        208
+      ],
+      "id": "ab5351e0-e0b8-4795-a29d-06d86f6d7c71",
+      "name": "Tra bang gia",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "zJ2V0sPlu7irAgl1",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1M05fz_xJxP1Owg7YeTqnFc8v4TbRgygXXtGJ7hTEkuo",
+          "mode": "list",
+          "cachedResultName": "Cari Bakehouse Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1M05fz_xJxP1Owg7YeTqnFc8v4TbRgygXXtGJ7hTEkuo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1914859487,
+          "mode": "list",
+          "cachedResultName": "Thông tin tiệm",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1M05fz_xJxP1Owg7YeTqnFc8v4TbRgygXXtGJ7hTEkuo/edit#gid=1914859487"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        480,
+        304
+      ],
+      "id": "04245d97-a2c0-442d-9515-23ef2622aaef",
+      "name": "Tra thong tin tiem",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "zJ2V0sPlu7irAgl1",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1M05fz_xJxP1Owg7YeTqnFc8v4TbRgygXXtGJ7hTEkuo",
+          "mode": "list",
+          "cachedResultName": "Cari Bakehouse Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1M05fz_xJxP1Owg7YeTqnFc8v4TbRgygXXtGJ7hTEkuo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2108977483,
+          "mode": "list",
+          "cachedResultName": "Nhật ký tư vấn",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1M05fz_xJxP1Owg7YeTqnFc8v4TbRgygXXtGJ7hTEkuo/edit#gid=2108977483"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Thời gian": "={{ $now }}",
+            "Câu hỏi của khách": "={{ $('When chat message received').item.json.chatInput }}",
+            "Câu trả lời": "={{ $json.output }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Thời gian",
+              "displayName": "Thời gian",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Câu hỏi của khách",
+              "displayName": "Câu hỏi của khách",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Câu trả lời",
+              "displayName": "Câu trả lời",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        592,
+        0
+      ],
+      "id": "b84a1257-4542-4385-878b-10b0f8c712ee",
+      "name": "Nhat ky tu van",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "zJ2V0sPlu7irAgl1",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "hoi-phan-tich",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        592,
+        160
+      ],
+      "id": "a84f7ebf-164c-4107-8968-0e6b23575f78",
+      "name": "Webhook",
+      "webhookId": "55a2315b-a488-432f-8d68-7744858b6bda"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.body.question }}",
+        "options": {
+          "systemMessage": "Bạn là chuyên gia phân tích và tư vấn marketing cho chủ tiệm Cari Bakehouse (tiệm bánh ở Hà Nội). Trả lời bằng tiếng Việt, rõ ràng, có số liệu cụ thể.\n\nCÔNG CỤ:\n- \"Doc nhat ky\": đọc nhật ký tư vấn khách (thời gian, câu hỏi, câu trả lời).\n- \"Tra bang gia\": tra bảng giá và sản phẩm của tiệm.\n- \"Doc skill\": đọc hướng dẫn của một skill marketing.\n\nCÁCH LÀM:\n1. Luôn đọc \"Doc nhat ky\" trước. Chỉ dùng số liệu có trong nhật ký, không bịa. Nếu nhật ký dưới 5 dòng thì nói rõ dữ liệu còn ít.\n2. Nếu chủ tiệm chỉ hỏi cụ thể (ví dụ \"khách hỏi gì nhiều nhất\") thì trả lời ngắn gọn bằng số liệu.\n3. Nếu chủ tiệm yêu cầu báo cáo hoặc đề xuất: dùng \"Doc skill\" đọc lần lượt analytics-tracking, marketing-psychology, pricing-strategy, social-content, copywriting, làm theo nguyên tắc trong đó, rồi báo cáo gồm tổng số câu hỏi, nhóm câu hỏi phổ biến, món được hỏi nhiều, câu hỏi chưa trả lời được, 3 đề xuất cụ thể làm được trong tuần này. Ghi rõ mỗi đề xuất dựa trên skill nào. Nếu không đọc được skill nào thì nói rõ, không tự bịa nội dung skill.\n4. Không đề xuất khuyến mãi, giá hoặc chính sách tiệm chưa có, chỉ gợi ý để chủ tiệm cân nhắc."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        800,
+        160
+      ],
+      "id": "c386b0cf-77fe-4150-9f2b-db9b8bb186a3",
+      "name": "AI Agent1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        768,
+        352
+      ],
+      "id": "58f99629-c196-4e63-8a73-e87b729d3a2f",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "EH4cavqDwlhsv332",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1M05fz_xJxP1Owg7YeTqnFc8v4TbRgygXXtGJ7hTEkuo",
+          "mode": "list",
+          "cachedResultName": "Cari Bakehouse Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1M05fz_xJxP1Owg7YeTqnFc8v4TbRgygXXtGJ7hTEkuo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2108977483,
+          "mode": "list",
+          "cachedResultName": "Nhật ký tư vấn",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1M05fz_xJxP1Owg7YeTqnFc8v4TbRgygXXtGJ7hTEkuo/edit#gid=2108977483"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        912,
+        384
+      ],
+      "id": "cd11e607-6325-48a0-bb52-c4a83e373b2c",
+      "name": "Doc nhat ky",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "zJ2V0sPlu7irAgl1",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1M05fz_xJxP1Owg7YeTqnFc8v4TbRgygXXtGJ7hTEkuo",
+          "mode": "list",
+          "cachedResultName": "Cari Bakehouse Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1M05fz_xJxP1Owg7YeTqnFc8v4TbRgygXXtGJ7hTEkuo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1461614351,
+          "mode": "list",
+          "cachedResultName": "Bảng giá",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1M05fz_xJxP1Owg7YeTqnFc8v4TbRgygXXtGJ7hTEkuo/edit#gid=1461614351"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1040,
+        400
+      ],
+      "id": "13ee7403-15ee-435c-a784-b9c2a14bada3",
+      "name": "Tra bang gia1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "zJ2V0sPlu7irAgl1",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toolDescription": "Đọc nội dung hướng dẫn của một skill marketing. skill_name là một trong: analytics-tracking, marketing-psychology, pricing-strategy, social-content, copywriting.",
+        "url": "=https://raw.githubusercontent.com/mysticaltech/marketingskills/main/skills/{{ $fromAI('skill_name', 'Tên skill cần đọc', 'string') }}/SKILL.md",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        1136,
+        272
+      ],
+      "id": "2588aa35-30b9-475a-a5f8-fbd26a552cd2",
+      "name": "Doc skill"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        1136,
+        64
+      ],
+      "id": "10587493-83e7-41ef-b6f9-27c57c287045",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "dbac6e15-0911-4dce-8bc4-770d7817c87d",
+              "name": "output",
+              "value": "={{ $('AI Agent').item.json.output }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        816,
+        0
+      ],
+      "id": "29237e68-f60a-4e4c-9f4d-5f6ec4ecd928",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1M05fz_xJxP1Owg7YeTqnFc8v4TbRgygXXtGJ7hTEkuo",
+          "mode": "list",
+          "cachedResultName": "Cari Bakehouse Data",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1M05fz_xJxP1Owg7YeTqnFc8v4TbRgygXXtGJ7hTEkuo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 820911563,
+          "mode": "list",
+          "cachedResultName": "Đề xuất",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1M05fz_xJxP1Owg7YeTqnFc8v4TbRgygXXtGJ7hTEkuo/edit#gid=820911563"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Thời gian": "={{ $now }}",
+            "Câu hỏi": "={{ $('Webhook').item.json.body.question }}",
+            "Câu trả lời": "={{ $json.output }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Thời gian",
+              "displayName": "Thời gian",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Câu hỏi",
+              "displayName": "Câu hỏi",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Câu trả lời",
+              "displayName": "Câu trả lời",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1360,
+        64
+      ],
+      "id": "45ae800c-d74a-4971-b15f-df43a3944867",
+      "name": "de xuat",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "zJ2V0sPlu7irAgl1",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tra bang gia": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tra thong tin tiem": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Nhat ky tu van",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Doc nhat ky": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tra bang gia1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Doc skill": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Respond to Webhook": {
+      "main": [
+        [
+          {
+            "node": "de xuat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nhat ky tu van": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "6a7465b0-2bc3-4860-84ca-971f1e588b19",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "cfee69638c3f10b43d4320ebef72616b2ccd575b970e73b4f86509a034cedc0f"
+  },
+  "nodeGroups": [],
+  "id": "ix9qSTsvYYJMP8CA",
+  "tags": []
+}
