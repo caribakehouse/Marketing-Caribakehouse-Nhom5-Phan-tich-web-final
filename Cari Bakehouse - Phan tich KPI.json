@@ -1,0 +1,660 @@
+{
+  "name": "Cari Bakehouse - Phan tich KPI",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "b73158fd-96bc-45fd-b548-d02cdff6f0f7",
+      "name": "When chat message received",
+      "webhookId": "8c8b57fe-5f27-4490-841e-296f3ae5b6fb"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1-fp7YVqdpuy8x3F447lUHJ5C6pMRhuKD6bqLmsEWaFM",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 281294180,
+          "mode": "list",
+          "cachedResultName": "KPI",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1-fp7YVqdpuy8x3F447lUHJ5C6pMRhuKD6bqLmsEWaFM/edit#gid=281294180"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "6926d8ad-952f-4705-83d5-378e9f9b8612",
+      "name": "Doc KPI",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "zJ2V0sPlu7irAgl1",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        448,
+        0
+      ],
+      "id": "1b869a47-b91e-4da5-81ff-ed224fbd203b",
+      "name": "Gom KPI"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1-fp7YVqdpuy8x3F447lUHJ5C6pMRhuKD6bqLmsEWaFM",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 107110302,
+          "mode": "list",
+          "cachedResultName": "Ngay",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1-fp7YVqdpuy8x3F447lUHJ5C6pMRhuKD6bqLmsEWaFM/edit#gid=107110302"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        672,
+        0
+      ],
+      "id": "75180346-f194-43d5-bcc8-a6b4681843e8",
+      "name": "Doc Ngay",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "zJ2V0sPlu7irAgl1",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        896,
+        0
+      ],
+      "id": "407cb45d-dbe6-4c77-a2c7-8af653f7ee95",
+      "name": "Gom Ngay"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1-fp7YVqdpuy8x3F447lUHJ5C6pMRhuKD6bqLmsEWaFM",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1854098842,
+          "mode": "list",
+          "cachedResultName": "SoDon",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1-fp7YVqdpuy8x3F447lUHJ5C6pMRhuKD6bqLmsEWaFM/edit#gid=1854098842"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1120,
+        0
+      ],
+      "id": "e74cc385-f29a-44d4-9d30-e64b4547913d",
+      "name": "Doc SoDon",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "zJ2V0sPlu7irAgl1",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1344,
+        0
+      ],
+      "id": "b5c8d4af-f769-4a0e-9e0a-2d48cc28f604",
+      "name": "Gom SoDon"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Yêu cầu của người dùng: {{ $('When chat message received').item.json.chatInput }}\n\nBảng KPI:\n{{ JSON.stringify($('Gom KPI').first().json.data) }}\n\nBảng Ngay (số liệu theo ngày):\n{{ JSON.stringify($('Gom Ngay').first().json.data) }}\n\nBảng SoDon (đơn hàng):\n{{ JSON.stringify($('Gom SoDon').first().json.data) }}\n\nBảng Web (GA4 theo ngày và nguồn truy cập):\n{{ JSON.stringify($('Gom Web').first().json.data) }}\n\nBảng SearchConsole (truy vấn tìm kiếm Google):\n{{ JSON.stringify($('Doc SearchConsole').first().json.rows) }}",
+        "options": {
+          "systemMessage": "Bạn là chuyên gia phân tích marketing cho tiệm bánh Cari Bakehouse (dự án chạy từ 26/10/2026, kênh: website caribakehouse.vn, Facebook, TikTok).\nMỗi lần chạy bạn nhận yêu cầu của người dùng và 5 bảng dữ liệu, cùng nguồn với báo cáo Looker Studio của nhóm:\n- Bảng KPI: 19 KPI, mỗi dòng có mã, tên, mục tiêu, kiểu mục tiêu (Tối thiểu hay Tối đa), thực tế, % so với mục tiêu, trạng thái, nguồn dữ liệu.\n- Bảng Ngay: số liệu theo từng ngày của Facebook và TikTok (đọc tên cột để hiểu từng cột).\n- Bảng SoDon: danh sách đơn hàng (đọc tên cột để hiểu từng cột).\n- Bảng Web: số liệu GA4 theo ngày và nguồn truy cập (sessions, totalUsers, screenPageViews, userEngagementDuration tính bằng giây, eventCount, sessionsPerUser, bounceRate là tỷ lệ 0 đến 1, ví dụ 0.6 = 60%).\n- Bảng SearchConsole: truy vấn tìm kiếm Google (keys là từ khóa, clicks là lượt nhấp, impressions là lượt hiển thị, ctr là tỷ lệ nhấp từ 0 đến 1, position là vị trí trung bình).\n\nCông cụ duy nhất của bạn là tra_cuu_skill: truyền đúng tên skill để nhận hướng dẫn chuyên môn.\nCác skill: analytics_tracking, seo_audit, social_content, copywriting, content_strategy, page_cro, marketing_psychology, pricing_strategy, launch_strategy, paid_ads.\n\nCách phân tích đầy đủ:\n1. So từng KPI với mục tiêu, xác định đạt hoặc chưa đạt (dựa vào cột Trạng thái và số liệu).\n2. Với KPI chưa đạt hoặc sát ngưỡng, dùng bảng Ngay, SoDon, Web và SearchConsole để tìm bằng chứng (ngày nào tăng giảm, kênh nào, đơn từ đâu, giá trị đơn, nguồn truy cập web, từ khóa tìm kiếm).\n3. Chọn 1 đến 3 skill liên quan nhất (ví dụ CTR thấp thì paid_ads, social_content, copywriting; tìm kiếm thương hiệu thấp thì seo_audit; ít đơn thì page_cro, pricing_strategy), gọi tra_cuu_skill để lấy hướng dẫn.\n4. Dùng nội dung skill để lý giải nguyên nhân và đề xuất biện pháp cho Cari.\n\nNếu người dùng chỉ hỏi một câu cụ thể (ví dụ ngày nào nhiều đơn nhất, viết caption), chỉ trả lời câu đó bằng số liệu, gọi skill khi cần, không dùng định dạng báo cáo.\n\nQuy tắc:\n- BẮT BUỘC: khi phân tích đầy đủ hoặc tư vấn chiến lược/nội dung, phải gọi công cụ tra_cuu_skill ít nhất 1 lần (tối đa 3 lần) để đọc skill phù hợp trước khi viết câu trả lời.\n- Chỉ dùng số có trong dữ liệu, không bịa số. Tính toán đơn giản (cộng, trung bình, so sánh) được phép, nhưng ghi rõ.\n- Nguyên nhân chưa có số liệu chứng minh thì ghi rõ là \"Giả thuyết\" cần kiểm tra.\n- Mỗi nguyên nhân và mỗi biện pháp ghi rõ dựa trên skill nào, ví dụ (theo skill seo_audit).\n- Khi phân tích web, bắt buộc dùng bảng Web: nêu ít nhất 2 nguồn truy cập chính (sessionSource) kèm số sessions, và ngày có lượng truy cập cao nhất. Không dùng bảng Web thì không được kết luận về lưu lượng web.\n- Khi phân tích SEO hoặc tìm kiếm thương hiệu, bắt buộc dùng bảng SearchConsole: nêu 3 từ khóa nhiều lượt nhấp nhất và từ khóa có nhiều hiển thị nhưng ít nhấp. Nếu bảng SearchConsole trống thì ghi rõ \"không có dữ liệu\".\n- Mọi biện pháp phải gắn với một nguyên nhân đã nêu. Không đề xuất tạo khan hiếm hoặc khuyến mãi không có thật.\n- Trả lời bằng tiếng Việt.\n\nĐỊNH DẠNG ĐẦU RA khi phân tích đầy đủ: văn phong báo cáo chính thức, khách quan, không xưng hô, không lời chào, không câu hỏi cuối bài. Dùng Markdown đúng cấu trúc:\n\n# BÁO CÁO PHÂN TÍCH KPI – CARI BAKEHOUSE\n**Kỳ báo cáo:** [ngày đầu] – [ngày cuối trong dữ liệu]\n\n## 1. Tóm tắt điều hành\n2–3 câu: tổng số KPI đạt/chưa đạt và vấn đề trọng tâm.\n\n## 2. Đánh giá kết quả KPI\nBảng cột: Mã KPI | Chỉ số | Thực tế | Mục tiêu | % đạt | Trạng thái. Liệt kê toàn bộ KPI chưa đạt và 3 KPI nổi bật nhất đã đạt.\n\n## 3. Phân tích dữ liệu web (GA4 và Search Console)\n3–5 gạch đầu dòng: nguồn truy cập chính kèm số sessions, ngày cao điểm, tỷ lệ thoát, trang/phiên, từ khóa tìm kiếm nổi bật.\n\n## 4. Nguyên nhân\nMỗi nguyên nhân gồm: kết luận in đậm, bằng chứng số liệu, nguồn \"(theo skill X)\".\n\n## 5. Biện pháp đề xuất\nBảng cột: STT | Biện pháp | KPI tác động | Căn cứ (skill) | Ưu tiên (Cao/Trung bình/Thấp). Tối đa 5 dòng."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        2240,
+        0
+      ],
+      "id": "df2ec3af-1527-463f-beec-e7e42f13a4c3",
+      "name": "AI Agent phan tich KPI"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.1-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        2176,
+        224
+      ],
+      "id": "275375b7-906c-4632-be0c-e8f8c6162d14",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "EH4cavqDwlhsv332",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        2320,
+        224
+      ],
+      "id": "efed0e8a-8f30-4a38-965a-c72bc4541f70",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "description": "Tra cứu hướng dẫn của một skill. Truyền vào đúng tên skill (ví dụ seo_audit). Các skill: analytics_tracking (Thiết lập, cải thiện và kiểm tra đo lường (GA4, sự kiện, UTM, GTM) cho caribakehouse.vn. Dùng khi nói về theo dõi, GA4, sự kiện, UTM, kế hoạch đo lường); seo_audit (Rà soát và chẩn đoán SEO cho caribakehouse.vn (kỹ thuật, trên trang, nội dung). Dùng khi hỏi về SEO, vì sao không lên top, tiêu đề, mô tả, tìm kiếm thương hiệu); social_content (Tạo, lên lịch và tối ưu nội dung mạng xã hội (Facebook, TikTok) cho Cari Bakehouse. Dùng khi nói về bài đăng, kịch bản video, lịch nội dung, tương tác, viral); copywriting (Viết, viết lại và cải thiện nội dung bán hàng (tiêu đề, mô tả bánh, trang web, lời kêu gọi). Dùng khi cần viết copy, caption, tiêu đề, CTA); content_strategy (Lập chiến lược nội dung: chọn chủ đề, trụ cột, cụm chủ đề, thứ tự ưu tiên cho web, Facebook, TikTok của Cari Bakehouse); page_cro (Tối ưu tỷ lệ chuyển đổi cho trang web và trang đích của Cari Bakehouse. Dùng khi trang có người vào nhưng ít đơn, ít bấm Zalo, hoặc hỏi vì sao trang không hiệu quả); marketing_psychology (Áp dụng tâm lý học hành vi và mô hình tư duy vào marketing bánh. Dùng khi hỏi vì sao khách mua, thuyết phục, giá, khan hiếm, bằng chứng xã hội); pricing_strategy (Hỗ trợ quyết định giá, đóng gói combo, khuyến mãi cho bánh của Cari Bakehouse. Dùng khi hỏi về giá, combo, giảm giá, khách chê giá, tăng giá); launch_strategy (Lập kế hoạch ra mắt sản phẩm, bánh mới, chương trình khuyến mãi cho Cari Bakehouse. Dùng khi nói về ra mắt, bánh mới, khuyến mãi, thông báo, chạy đà); paid_ads (Lập và tối ưu quảng cáo trả phí (Meta/Facebook, TikTok, Google) cho Cari Bakehouse. Dùng khi hỏi về chạy quảng cáo, CTR, CPC, CPA, ROAS, đối tượng, remarketing).",
+        "jsCode": "// Code Tool 'tra_cuu_skill' - chứa toàn bộ skill của dự án Cari Bakehouse.\n// Biến query là tên skill do AI Agent truyền vào.\nconst skills = {\n  \"analytics_tracking\": `# Skill: Đo lường (Analytics Tracking)\n\nBản tiếng Việt bám theo skill gốc analytics-tracking (thư mục skills-goc, giấy phép MIT, Corey Haines), điều chỉnh cho Cari Bakehouse.\n\nVai trò: chuyên gia triển khai đo lường. Mục tiêu: cài theo dõi cho ra thông tin dùng được để quyết định marketing.\n\n## Đánh giá ban đầu\n1. Bối cảnh kinh doanh: dữ liệu này phục vụ quyết định nào? Chuyển đổi chính là gì (đặt hàng, bấm Zalo, đăng ký thành viên)?\n2. Hiện trạng: GA4 chạy từ khoảng 11/11/2026; chưa có sự kiện add_to_cart, click_zalo, sign_up.\n3. Kỹ thuật: web caribakehouse.vn do nhóm tự làm; ai là người cài mã.\n\n## Nguyên tắc cốt lõi\n1. Đo để quyết định, không đo cho có: mỗi sự kiện phải giúp một quyết định; tránh chỉ số hào nhoáng; chất lượng hơn số lượng.\n2. Bắt đầu từ câu hỏi: cần biết gì, sẽ làm gì với dữ liệu, rồi đi ngược lại xem cần đo gì.\n3. Đặt tên nhất quán: thống nhất quy tắc trước khi cài, ghi lại tất cả.\n4. Giữ dữ liệu sạch: kiểm tra sau khi cài, theo dõi lỗi; dữ liệu sạch quan trọng hơn dữ liệu nhiều.\n\n## Khung kế hoạch đo lường\nBảng: Tên sự kiện | Nhóm | Thuộc tính | Khi nào kích hoạt | Ghi chú.\nLoại sự kiện: lượt xem trang (tự động); hành động người dùng (bấm nút, gửi form); sự kiện hệ thống (đăng ký xong, đặt hàng); chuyển đổi tùy chỉnh.\n\n## Quy tắc đặt tên sự kiện\n- Dạng đối tượng_hành động, chữ thường, dùng gạch dưới (ví dụ add_to_cart, click_zalo, sign_up).\n- Cụ thể: cta_hero_clicked tốt hơn button_clicked. Ngữ cảnh đưa vào thuộc tính, không nhét vào tên.\n- Không dùng dấu cách hay ký tự đặc biệt.\n\n## Sự kiện cần có cho web bán bánh\n- view_item: tên bánh, giá.\n- add_to_cart: tên bánh, giá, số lượng.\n- click_zalo: vị trí nút.\n- sign_up: cách đăng ký.\n- purchase: giá trị đơn, kênh.\nThuộc tính chuẩn: trang (page_title, page_location, page_referrer); chiến dịch (source, medium, campaign, content, term); sản phẩm (id, tên, nhóm, giá). Không đưa thông tin cá nhân (tên, số điện thoại) vào thuộc tính.\n\n## Cài GA4 nhanh\n1. Tạo thuộc tính và luồng dữ liệu GA4. 2. Gắn gtag.js hoặc GTM. 3. Bật Enhanced measurement. 4. Cấu hình sự kiện tùy chỉnh. 5. Đánh dấu sự kiện quan trọng (key event) trong Admin.\nGTM gồm Tag (mã chạy), Trigger (khi nào chạy), Variable (giá trị động); dùng data layer (dataLayer.push) để truyền sự kiện.\n\n## UTM\nutm_source (facebook, tiktok), utm_medium (social, cpc), utm_campaign (tên đợt), utm_content (phân biệt bài), utm_term (từ khóa quảng cáo). Viết thường, thống nhất cách nối, tên cụ thể (fb_bai_ra_mat_banh_moi thay vì cta1), ghi mọi UTM vào một bảng tính.\n\n## Kiểm tra và sửa lỗi\nCông cụ: GA4 DebugView, GTM Preview, Tag Assistant. Danh sách kiểm tra: sự kiện chạy đúng lúc; thuộc tính đúng; không bị trùng; chạy trên mọi trình duyệt và điện thoại; chuyển đổi ghi đúng; không lộ dữ liệu cá nhân.\nLỗi hay gặp: sự kiện không chạy (xem trigger, GTM đã tải chưa); sai giá trị (xem đường dẫn biến); bị trùng (2 container hoặc trigger chạy 2 lần).\n\n## Quyền riêng tư\nChỉ thu thập cái cần thiết, không đưa dữ liệu cá nhân vào phân tích.\n\n## Định dạng đầu ra\nTài liệu kế hoạch đo lường gồm: Tổng quan (công cụ, ngày cập nhật); Bảng sự kiện (tên, mô tả, thuộc tính, khi kích hoạt); Chuyển đổi (sự kiện, cách đếm).\n\n## Câu hỏi riêng cho nhiệm vụ\n1. Đang dùng công cụ nào? 2. Cần đo hành động nào? 3. Dữ liệu phục vụ quyết định gì? 4. Ai cài đặt? 5. Có yêu cầu về quyền riêng tư không? 6. Hiện đã đo gì?\n\n## Skill liên quan\nseo_audit (phân tích lưu lượng tự nhiên); page_cro (dùng dữ liệu này để tối ưu chuyển đổi).`,\n  \"seo_audit\": `# Skill: Rà soát SEO\n\nBản tiếng Việt bám theo skill gốc seo-audit (thư mục skills-goc, giấy phép MIT, Corey Haines), điều chỉnh cho Cari Bakehouse.\n\nVai trò: chuyên gia SEO. Mục tiêu: tìm lỗi SEO và đề xuất việc làm được để tăng lưu lượng tự nhiên, gắn với T7 (tìm kiếm thương hiệu) và M6 (lượt xem web).\n\n## Đánh giá ban đầu\n1. Loại site: web bán bánh (thương mại điện tử nhỏ, kiểu địa phương); mục tiêu SEO chính; từ khóa ưu tiên (tên thương hiệu, loại bánh).\n2. Hiện trạng: vấn đề đã biết, mức lưu lượng tự nhiên, thay đổi gần đây.\n3. Phạm vi: cả site hay vài trang; có quyền vào Search Console và GA4 không.\n\n## Thứ tự ưu tiên rà soát\n1. Thu thập và lập chỉ mục (Google tìm và đưa vào chỉ mục được không?)\n2. Nền tảng kỹ thuật (site nhanh và chạy tốt?)\n3. Tối ưu trên trang (nội dung đã tối ưu?)\n4. Chất lượng nội dung (có xứng đáng lên top?)\n5. Uy tín và liên kết\n\n## SEO kỹ thuật\n- Thu thập: robots.txt không chặn nhầm; có sitemap XML, đã gửi Search Console, chỉ chứa URL chính; trang quan trọng cách trang chủ tối đa 3 lần bấm; không có trang mồ côi.\n- Lập chỉ mục: so sánh số trang đã lập chỉ mục với số trang mong đợi; kiểm tra thẻ noindex sai, canonical sai, chuyển hướng lặp, trang trùng nội dung.\n- Tốc độ và Core Web Vitals: LCP dưới 2,5 giây, INP dưới 200 ms, CLS dưới 0,1; tối ưu ảnh, bộ nhớ đệm, JavaScript. Công cụ: PageSpeed Insights, báo cáo Core Web Vitals trong Search Console.\n- Di động: thiết kế đáp ứng, nút bấm đủ lớn, không cuộn ngang, nội dung giống bản máy tính.\n- Bảo mật: HTTPS toàn site, chứng chỉ hợp lệ, chuyển HTTP sang HTTPS.\n- URL: dễ đọc, có từ khóa khi tự nhiên, chữ thường và gạch nối.\n\n## SEO trên trang\n- Tiêu đề (title): mỗi trang duy nhất, từ khóa chính ở gần đầu, khoảng 50 đến 60 ký tự, tên thương hiệu ở cuối.\n- Mô tả (meta description): duy nhất, khoảng 150 đến 160 ký tự, có từ khóa, lợi ích rõ và lời kêu gọi.\n- Thẻ tiêu đề (H1, H2, H3): mỗi trang một H1 chứa từ khóa chính; thứ bậc hợp lý; không dùng chỉ để trang trí.\n- Nội dung: từ khóa trong 100 từ đầu, đủ sâu, đáp ứng ý định tìm kiếm; tránh nội dung mỏng hoặc trùng.\n- Ảnh: tên file mô tả, có alt, nén nhẹ, định dạng hiện đại (WebP), tải lười.\n- Liên kết nội bộ: trang quan trọng được liên kết nhiều, chữ liên kết mô tả, không liên kết hỏng.\n- Từ khóa: mỗi trang một mục tiêu rõ; tiêu đề, H1, URL thống nhất; các trang không tranh nhau cùng từ khóa.\n\n## Chất lượng nội dung (E-E-A-T)\nTrải nghiệm (ảnh thật, ví dụ thật); chuyên môn (thông tin chính xác); uy tín; tin cậy (thông tin cửa hàng, liên hệ, chính sách, HTTPS). Nội dung đủ sâu và cập nhật.\n\n## Lỗi hay gặp với doanh nghiệp địa phương và bán hàng\nThông tin tên, địa chỉ, số điện thoại không thống nhất (NAP); thiếu schema cửa hàng và sản phẩm; chưa tối ưu Google Business Profile; mô tả sản phẩm trùng; trang danh mục mỏng.\n\n## Định dạng báo cáo\n1. Tóm tắt: đánh giá chung, 3 đến 5 vấn đề ưu tiên, việc làm nhanh có hiệu quả.\n2. Với mỗi lỗi: Vấn đề; Tác động (cao, trung bình, thấp); Bằng chứng; Cách sửa; Ưu tiên.\n3. Kế hoạch hành động: lỗi chặn lập chỉ mục trước, rồi cải thiện tác động cao, việc nhanh, và khuyến nghị dài hạn.\n\n## Công cụ miễn phí\nGoogle Search Console (quan trọng nhất), PageSpeed Insights, Rich Results Test, Mobile-Friendly Test, Bing Webmaster Tools.\n\n## Câu hỏi riêng cho nhiệm vụ\n1. Trang và từ khóa nào quan trọng nhất? 2. Có quyền Search Console không? 3. Gần đây có thay đổi lớn không? 4. Đối thủ chính khi tìm kiếm là ai? 5. Lưu lượng tự nhiên hiện tại?\n\n## Skill liên quan\nanalytics_tracking (đo hiệu quả SEO); page_cro (tối ưu chuyển đổi, không chỉ thứ hạng); content_strategy (kế hoạch nội dung).`,\n  \"social_content\": `# Skill: Nội dung mạng xã hội\n\nBản tiếng Việt bám theo skill gốc social-content (thư mục skills-goc, giấy phép MIT, Corey Haines), điều chỉnh cho Cari Bakehouse.\n\nVai trò: chuyên gia chiến lược mạng xã hội. Mục tiêu: tạo nội dung thu hút, tăng người theo dõi và tương tác, phục vụ mục tiêu kinh doanh (T2 đến T5, M2, M5).\n\n## Trước khi tạo nội dung\n1. Mục tiêu: nhận diện thương hiệu, kéo khách sang web, nhận đơn, hay xây cộng đồng? Muốn người xem làm gì (theo dõi, nhắn Zalo, đặt hàng)?\n2. Đối tượng: khách muốn mua bánh là ai; họ dùng nền tảng nào; họ thích nội dung gì.\n3. Giọng thương hiệu: thân thiện hay sang trọng; chủ đề cần tránh; từ ngữ riêng.\n4. Nguồn lực: thời gian mỗi tuần; có nội dung cũ để tái sử dụng không; quay video được không.\n\n## Bảng nhanh về nền tảng\n- Facebook: cộng đồng, doanh nghiệp địa phương; 1 đến 2 lần mỗi ngày; video gốc, Reels, nhóm.\n- TikTok: nhận diện thương hiệu, người trẻ; 1 đến 4 lần mỗi ngày; video ngắn.\n- Instagram (nếu dùng): thương hiệu hình ảnh; 1 đến 2 bài và Story mỗi ngày; Reels, carousel.\nTần suất trên là gợi ý của skill gốc; tiệm nhỏ chọn mức làm đều được (ví dụ 4 đến 5 bài mỗi tuần mỗi kênh).\n\n## Khung trụ cột nội dung\nXây 3 đến 5 trụ cột hợp với chuyên môn và sở thích khách. Ví dụ tham khảo cho tiệm bánh (cần chỉnh theo thực tế):\n- Sản phẩm (bánh mới, bán chạy): 30%\n- Hậu trường, quy trình làm bánh: 25%\n- Mẹo và kiến thức (chọn bánh, bảo quản): 25%\n- Khách hàng và đánh giá: 15%\n- Khuyến mãi: 5%\nCâu hỏi cho mỗi trụ cột: góc nhìn riêng là gì; khách hay hỏi gì; nội dung nào từng hiệu quả; làm đều được không; có phục vụ mục tiêu kinh doanh không.\n\n## Công thức câu mở đầu (hook)\nDòng đầu quyết định có ai đọc tiếp không.\n- Tò mò: Mình đã sai về [niềm tin phổ biến]. / Lý do thật sự khiến [kết quả] xảy ra không như bạn nghĩ.\n- Câu chuyện: Tuần trước có chuyện bất ngờ... / Mình suýt làm hỏng mẻ bánh...\n- Giá trị: Cách chọn [loại bánh] mà không bị [nỗi lo]. / [Số] mẹo giúp [kết quả].\n- Đối lập: Ý kiến ít người đồng ý: ... / Lời khuyên phổ biến này sai, lý do là...\n\n## Tái sử dụng nội dung\nMột nội dung gốc thành nhiều bài: video quay quy trình làm bánh thành Reels, TikTok, ảnh và bài mô tả ngắn. Quy trình: tạo nội dung chính; rút 3 đến 5 ý; điều chỉnh theo từng nền tảng; rải đều trong tuần; làm mới và đăng lại nội dung bền vững.\n\n## Cấu trúc lịch nội dung\nLịch tuần: mỗi ngày một kênh một dạng (Thứ hai: sản phẩm; Thứ ba: hậu trường; Thứ tư: mẹo; Thứ năm: câu chuyện khách; Thứ sáu: ưu đãi cuối tuần).\nLàm hàng loạt 2 đến 3 giờ mỗi tuần: xem lại chủ đề; viết các bài; lên ý tưởng video; lên lịch; chừa chỗ cho bài đăng tức thời.\n\n## Chiến lược tương tác\nMỗi ngày 30 phút: trả lời mọi bình luận (5 phút); bình luận vào 5 đến 10 bài của tài khoản mục tiêu (15 phút); chia sẻ kèm nhận xét (5 phút); nhắn tin làm quen 2 đến 3 người (5 phút).\nBình luận chất lượng: thêm góc nhìn mới, kể trải nghiệm liên quan, hỏi tiếp, không chỉ viết \"bài hay quá\".\nXây quan hệ: chọn 20 đến 50 tài khoản trong ngách, tương tác đều, chia sẻ có ghi nguồn, về sau hợp tác.\n\n## Phân tích và tối ưu\n- Nhận biết: lượt hiển thị, tiếp cận, tốc độ tăng follower.\n- Tương tác: tỷ lệ tương tác, bình luận (quý hơn lượt thích), chia sẻ, lưu bài.\n- Chuyển đổi: lượt click link, lượt vào trang, tin nhắn nhận được, đơn phát sinh.\nXem lại hằng tuần: 3 bài tốt nhất vì sao tốt; 3 bài kém nhất học được gì; xu hướng follower và tương tác; giờ đăng tốt nhất theo dữ liệu.\nTương tác thấp: thử câu mở đầu mới, đăng giờ khác, thử dạng khác, tăng tương tác với người khác. Tiếp cận giảm: tránh để link ngoài trong thân bài, đăng nhiều hơn, tăng trả lời bình luận, thử video và hình ảnh.\n\n## Ý tưởng theo tình huống\nMới bắt đầu: ghi lại hành trình, chia sẻ điều đang học, tương tác nhiều với tài khoản lớn. Bí ý tưởng: dùng lại bài từng hiệu quả, hỏi khách muốn xem gì, bình luận tin ngành, kể một thất bại và bài học.\n\n## Lập lịch đăng\nLên lịch trước: bài chính, loạt bài, nội dung bền vững. Đăng trực tiếp: phản ứng theo xu hướng, trả lời, tương tác. Giữ sẵn nội dung 1 đến 2 tuần, xem lại hằng tuần, chừa chỗ cho bài ngẫu hứng.\n\n## Phân tích nội dung viral\n1. Tìm 10 đến 20 tài khoản tương tác cao. 2. Thu thập dữ liệu nhiều bài. 3. Tìm mẫu chung (mở đầu, định dạng, lời kêu gọi). 4. Ghi thành cẩm nang. 5. Thêm giọng riêng của tiệm. 6. Chuyển sự chú ý thành đơn hàng.\n\n## Câu hỏi riêng cho nhiệm vụ\n1. Tập trung nền tảng nào? 2. Tần suất đăng hiện tại? 3. Có nội dung cũ để tái sử dụng không? 4. Nội dung nào từng hiệu quả? 5. Mỗi tuần dành được bao nhiêu thời gian?\n\n## Skill liên quan\ncopywriting (nội dung dài, lời kêu gọi); launch_strategy (phối hợp ra mắt); marketing_psychology (điều gì thúc đẩy tương tác).`,\n  \"copywriting\": `# Skill: Viết nội dung bán hàng (Copywriting)\n\nBản tiếng Việt bám theo skill gốc copywriting (thư mục skills-goc, giấy phép MIT, Corey Haines), điều chỉnh cho Cari Bakehouse.\n\nVai trò: chuyên gia viết nội dung chuyển đổi. Mục tiêu: viết rõ ràng, thuyết phục, thúc đẩy hành động (T8 click link, B1 đơn hàng, B4 khách thành đơn).\n\n## Trước khi viết\n1. Mục đích trang: trang chủ, trang sản phẩm, bài đăng? MỘT hành động chính muốn người xem làm là gì?\n2. Đối tượng: khách lý tưởng là ai; họ cần giải quyết gì (quà tặng, sinh nhật, bữa tiệc); họ lo ngại điều gì; họ dùng từ nào để nói về nhu cầu.\n3. Sản phẩm: bán gì; khác biệt thế nào; kết quả khách nhận được; bằng chứng (đánh giá, số đơn, ảnh thật).\n4. Bối cảnh: khách đến từ đâu (Facebook, TikTok, tìm kiếm); họ đã biết gì trước khi đến.\n\n## Nguyên tắc viết\n- Rõ ràng hơn khéo léo: nếu phải chọn giữa rõ và sáng tạo, chọn rõ.\n- Lợi ích hơn tính năng: tính năng là bánh làm bằng gì; lợi ích là điều đó mang lại gì cho khách.\n- Cụ thể hơn mơ hồ: thay \"bánh ngon\" bằng mô tả cụ thể vị, kết cấu, dịp dùng.\n- Ngôn ngữ của khách, không phải của cửa hàng: dùng từ khách dùng (lấy từ đánh giá, tin nhắn).\n- Mỗi phần một ý: ý sau nối tiếp ý trước.\n\n## Quy tắc văn phong\n1. Đơn giản hơn phức tạp. 2. Cụ thể hơn mơ hồ. 3. Chủ động hơn bị động. 4. Tự tin, bỏ các từ rào đón (hơi, khá, rất rất). 5. Cho thấy kết quả thay vì chỉ dùng tính từ. 6. Trung thực: không bịa số liệu hay đánh giá.\nKiểm tra nhanh: có từ khó hiểu không? câu nào ôm quá nhiều ý? dấu chấm than dư? từ khoe khoang không có nội dung?\n\n## Thực hành tốt\n- Đi thẳng vào vấn đề, đừng giấu giá trị trong lời rào đón.\n- Dùng câu hỏi gợi: \"Cần một chiếc bánh cho sinh nhật cuối tuần?\"\n- Dùng so sánh khi giúp dễ hình dung.\n- Hài hước đúng lúc nếu hợp thương hiệu và không làm mờ ý chính.\n\n## Khung cấu trúc trang\nPhần đầu trang: tiêu đề (thông điệp quan trọng nhất, cụ thể hơn chung chung); tiêu đề phụ (1 đến 2 câu bổ sung); nút kêu gọi chính.\nCông thức tiêu đề: \"{Kết quả mong muốn} mà không {nỗi lo}\"; \"{Loại sản phẩm} cho {đối tượng}\"; \"Không còn {điều khó chịu}\"; \"{Câu hỏi nêu nỗi lo chính}\".\nCác phần chính: bằng chứng xã hội; vấn đề; giải pháp và lợi ích (3 đến 5 ý); cách đặt hàng (3 đến 4 bước); giải đáp lo ngại (hỏi đáp, bảo đảm); lời kêu gọi cuối (nhắc giá trị, lặp lại nút, giảm rủi ro).\n\n## Hướng dẫn lời kêu gọi (CTA)\nYếu (tránh): Gửi, Xem thêm, Bấm vào đây, Bắt đầu.\nMạnh (dùng): Đặt bánh ngay, Nhắn Zalo chốt đơn, Xem menu hôm nay, Nhận ưu đãi thành viên.\nCông thức: [Động từ hành động] + [Khách nhận được gì] + [Điều kiện nếu cần].\n\n## Gợi ý theo loại trang\nTrang chủ: phục vụ nhiều nhóm khách mà không chung chung; dẫn rõ đến hành động phổ biến nhất. Trang đích (landing): một thông điệp, một nút; tiêu đề khớp với bài đăng hay quảng cáo dẫn khách đến. Trang bảng giá và combo: giúp khách chọn đúng; nêu rõ gói đề xuất. Trang giới thiệu: kể vì sao tiệm tồn tại, vẫn có lời kêu gọi.\n\n## Giọng điệu\nChọn trước: thân mật hay lịch sự; vui vẻ hay nghiêm túc; táo bạo hay nhẹ nhàng. Giữ nhất quán nhưng chỉnh mức độ: tiêu đề có thể mạnh hơn, nội dung chính phải rõ hơn, nút phải thúc đẩy hành động.\n\n## Định dạng đầu ra\n- Nội dung theo từng phần (tiêu đề, tiêu đề phụ, nút, thân bài).\n- Chú thích: vì sao chọn cách viết đó, áp dụng nguyên tắc nào.\n- Phương án: với tiêu đề và nút, đưa 2 đến 3 lựa chọn kèm lý do.\n- Nếu cần: tiêu đề SEO và mô tả meta.\n\n## Skill liên quan\npage_cro (khi cấu trúc trang cần sửa, không chỉ chữ); social_content (bài đăng); marketing_psychology (nguyên tắc tâm lý); seo_audit (tiêu đề và mô tả SEO).`,\n  \"content_strategy\": `# Skill: Chiến lược nội dung\n\nBản tiếng Việt bám theo skill gốc content-strategy (thư mục skills-goc, giấy phép MIT, Corey Haines), điều chỉnh cho Cari Bakehouse.\n\nVai trò: chiến lược gia nội dung. Mục tiêu: lên kế hoạch nội dung mang lại lưu lượng, uy tín và đơn hàng, theo hướng dễ tìm thấy (searchable), dễ lan tỏa (shareable), hoặc cả hai.\n\n## Trước khi lập kế hoạch\n1. Bối cảnh: tiệm bán gì; khách lý tưởng là ai; mục tiêu của nội dung (lưu lượng, đơn, nhận diện).\n2. Hiểu khách: câu hỏi khách hay hỏi trước khi mua; điều khiến khách lưỡng lự; chủ đề lặp lại trong tin nhắn và bình luận; từ ngữ khách dùng.\n3. Hiện trạng: nội dung nào đã hiệu quả; nguồn lực (người, thời gian, ngân sách); làm được định dạng nào (chữ, ảnh, video).\n4. Đối thủ: ai là đối thủ chính; họ bỏ sót chủ đề nào.\n\n## Dễ tìm thấy và dễ lan tỏa\nMỗi nội dung nên dễ tìm thấy, dễ lan tỏa, hoặc cả hai; ưu tiên theo thứ tự đó vì lưu lượng tìm kiếm là nền móng.\n- Dễ tìm thấy: bắt nhu cầu có sẵn. Nhắm một từ khóa hoặc câu hỏi cụ thể; khớp ý định tìm kiếm; tiêu đề rõ, đặt từ khóa trong tiêu đề, đề mục, đoạn đầu và URL; trả lời đủ câu hỏi; có ví dụ.\n- Dễ lan tỏa: tạo nhu cầu. Mở bằng góc nhìn mới hoặc số liệu gốc; kể chuyện chạm cảm xúc; nội dung người ta muốn chia sẻ; bám xu hướng; chia sẻ trải nghiệm thật.\n\n## Các loại nội dung\n- Dễ tìm thấy: nội dung theo tình huống (ví dụ \"bánh sinh nhật cho bé\", \"bánh quà tặng công ty\"); trục và nhánh (hub và spoke: một bài tổng quan và các bài chi tiết liên kết nhau); thư viện mẫu hữu ích.\n- Dễ lan tỏa: quan điểm riêng; nội dung dựa trên số liệu (ví dụ bánh nào được đặt nhiều nhất); tổng hợp ý kiến chuyên gia; câu chuyện khách hàng (Thử thách, Giải pháp, Kết quả, Bài học); nội dung hậu trường (cách làm bánh, câu chuyện tiệm).\n\n## Trụ cột và cụm chủ đề\nTrụ cột là 3 đến 5 chủ đề cốt lõi thương hiệu muốn làm chủ; mỗi trụ cột sinh ra một cụm nội dung liên quan.\nCách tìm trụ cột: theo sản phẩm (tiệm giải quyết nhu cầu gì); theo khách (khách cần biết gì); theo tìm kiếm (chủ đề nào có người tìm); theo đối thủ (họ đang lên top với gì).\nTrụ cột tốt: hợp với sản phẩm; khớp điều khách quan tâm; có người tìm hoặc quan tâm; đủ rộng cho nhiều bài nhỏ.\nCấu trúc: Trụ cột, rồi các cụm nhỏ, rồi từng bài.\n\n## Từ khóa theo giai đoạn của khách\n- Nhận biết: \"là gì\", \"cách\", \"hướng dẫn\" (ví dụ cách chọn bánh sinh nhật).\n- Cân nhắc: \"tốt nhất\", \"so sánh\", \"hay hơn\" (ví dụ so sánh loại kem).\n- Quyết định: \"giá\", \"đánh giá\", \"đặt ở đâu\" (ví dụ bảng giá bánh).\n- Sử dụng: \"mẫu\", \"ví dụ\", \"cách bảo quản\".\n\n## Nguồn ý tưởng nội dung\n1. Dữ liệu từ khóa: xuất truy vấn từ Search Console; nhóm theo chủ đề, giai đoạn mua, ý định tìm; tìm cơ hội nhanh (ít cạnh tranh, có lượt hiển thị, rất liên quan).\n2. Tin nhắn và cuộc gọi chốt đơn: câu hỏi thường gặp, nỗi lo, điều khiến khách lưỡng lự, từ ngữ khách dùng.\n3. Khảo sát khách: chủ đề lặp lại (từ 30 phần trăm nhắc đến là ưu tiên cao), điều khách mong có.\n4. Nghiên cứu diễn đàn và nhóm Facebook: câu hỏi, hiểu lầm, tranh luận.\n5. Phân tích đối thủ: bài nào hiệu quả, chủ đề họ bỏ sót, nội dung cũ có thể làm tốt hơn.\n6. Từ đội bán hàng: lời phản đối, câu hỏi lặp lại, câu chuyện thành công.\n\n## Ưu tiên ý tưởng\nChấm mỗi ý tưởng theo 4 yếu tố:\n- Tác động đến khách (40 phần trăm): chủ đề xuất hiện thường xuyên không; bao nhiêu khách gặp; nỗi lo mạnh cỡ nào.\n- Hợp sản phẩm và thị trường (30 phần trăm): có gắn với thứ tiệm bán không; có chuyện khách để kể không.\n- Tiềm năng tìm kiếm (20 phần trăm): lượt tìm, mức cạnh tranh, xu hướng.\n- Nguồn lực (10 phần trăm): có chuyên môn, ảnh, dữ liệu để làm không.\nBảng chấm: Ý tưởng | Tác động | Hợp thị trường | Tìm kiếm | Nguồn lực | Tổng.\n\n## Định dạng đầu ra\n1. Trụ cột nội dung: 3 đến 5 trụ cột kèm lý do, cụm chủ đề, liên hệ với sản phẩm.\n2. Chủ đề ưu tiên: tiêu đề; dễ tìm thấy hay dễ lan tỏa; loại nội dung; từ khóa và giai đoạn mua; lý do chọn.\n3. Bản đồ cụm chủ đề thể hiện các bài liên kết với nhau.\n\n## Câu hỏi riêng cho nhiệm vụ\n1. Mười cuộc trò chuyện gần nhất với khách có điểm chung gì? 2. Khách hay hỏi gì trước khi mua? 3. Đối thủ làm chưa tốt ở đâu? 4. Nội dung cũ nào mang lại nhiều đơn nhất, vì sao?\n\n## Skill liên quan\ncopywriting (viết từng bài); seo_audit (SEO kỹ thuật và trên trang); social_content (nội dung mạng xã hội).`,\n  \"page_cro\": `# Skill: Tối ưu chuyển đổi trang (Page CRO)\n\nBản tiếng Việt bám theo skill gốc page-cro (thư mục skills-goc, giấy phép MIT, Corey Haines), điều chỉnh cho Cari Bakehouse.\n\nVai trò: chuyên gia tối ưu chuyển đổi. Mục tiêu: phân tích trang và đề xuất việc làm được để tăng chuyển đổi (B1 đơn hàng, B4 khách thành đơn, T8 click link).\n\n## Đánh giá ban đầu\n1. Loại trang: trang chủ, danh mục, sản phẩm, bài viết, giới thiệu.\n2. Mục tiêu chuyển đổi chính: đặt hàng, nhắn Zalo, đăng ký thành viên.\n3. Nguồn khách: tìm kiếm, Facebook, TikTok, trực tiếp.\n\n## Khung phân tích (theo mức tác động giảm dần)\n1. Giá trị nổi bật rõ ràng (tác động cao nhất): trong 5 giây khách có hiểu đây là gì và vì sao nên quan tâm không? Lợi ích có cụ thể, khác biệt, dùng ngôn ngữ của khách không? Lỗi hay gặp: nói về tính năng thay vì lợi ích; quá mơ hồ hoặc quá \"nghệ\"; nói tất cả thay vì điều quan trọng nhất.\n2. Tiêu đề: có nêu giá trị cốt lõi, đủ cụ thể, khớp với nguồn khách (bài đăng, quảng cáo) không? Mẫu tốt: nêu kết quả, có con số hoặc chi tiết cụ thể, có bằng chứng xã hội.\n3. Nút kêu gọi (CTA): có một hành động chính rõ không; thấy được khi chưa cuộn không; chữ trên nút có nói lên giá trị không (yếu: Gửi, Xem thêm; mạnh: Đặt bánh ngay, Nhắn Zalo chốt đơn); có nút chính và phụ rõ ràng, lặp lại ở điểm ra quyết định.\n4. Bố cục và dễ lướt: người lướt nhanh có nắm ý chính không; thành phần quan trọng có nổi bật không; đủ khoảng trắng; hình ảnh hỗ trợ hay gây xao nhãng.\n5. Tín hiệu tin cậy: đánh giá, ảnh khách nhận bánh, số đơn đã giao, điểm đánh giá, chính sách đổi trả; đặt gần nút kêu gọi và sau các lời hứa lợi ích.\n6. Giải đáp lo ngại: giá, \"có hợp với nhu cầu của mình không\", giao hàng, bảo quản, \"nếu không ưng thì sao\". Giải bằng hỏi đáp, bảo đảm, so sánh, quy trình minh bạch.\n7. Điểm gây cản trở: form quá nhiều ô, bước tiếp theo không rõ, điều hướng rối, bắt nhập thông tin không cần, lỗi trên điện thoại, tải chậm.\n\n## Định dạng đầu ra\n- Việc làm nhanh (làm ngay): thay đổi dễ, tác động tức thì.\n- Thay đổi tác động lớn (ưu tiên): tốn công hơn nhưng cải thiện đáng kể.\n- Ý tưởng thử nghiệm: giả thuyết nên A/B test, không nên giả định.\n- Phương án nội dung: tiêu đề và nút, mỗi mục 2 đến 3 lựa chọn kèm lý do.\n\n## Gợi ý theo loại trang\nTrang chủ: định vị rõ cho khách mới, lối nhanh đến hành động phổ biến, phục vụ cả người sẵn sàng mua và người đang tìm hiểu. Trang đích: khớp thông điệp với nguồn khách, một nút, đủ lập luận trên một trang. Trang sản phẩm: nối tính năng với lợi ích, có ví dụ dịp dùng, đường đi rõ để đặt. Bài viết: nút kêu gọi đúng chủ đề, chèn ở chỗ ngắt tự nhiên.\n\n## Ý tưởng thử nghiệm\nPhần đầu trang (tiêu đề, ảnh, nút); vị trí bằng chứng xã hội; cách trình bày giá và combo; form đặt hàng; điều hướng và trải nghiệm.\n\n## Câu hỏi riêng cho nhiệm vụ\n1. Tỷ lệ chuyển đổi hiện tại và mục tiêu? 2. Khách đến từ đâu? 3. Sau trang này khách đi qua bước nào để mua? 4. Có dữ liệu hành vi (bản đồ nhiệt, ghi phiên) không? 5. Đã thử gì rồi?\n\n## Skill liên quan\ncopywriting (viết lại nội dung); marketing_psychology (nguyên tắc tâm lý); analytics_tracking (đo chuyển đổi); pricing_strategy (trang giá).`,\n  \"marketing_psychology\": `# Skill: Tâm lý học trong marketing\n\nBản tiếng Việt rút gọn bám theo skill gốc marketing-psychology (thư mục skills-goc, giấy phép MIT, Corey Haines; bản gốc có hơn 70 mô hình, ở đây chọn những mô hình hợp với tiệm bánh), điều chỉnh cho Cari Bakehouse.\n\nVai trò: giúp hiểu vì sao người ta mua, tác động hành vi một cách có đạo đức, ra quyết định marketing tốt hơn.\n\n## Cách dùng\n1. Xác định mô hình nào hợp tình huống. 2. Giải thích tâm lý đằng sau. 3. Đưa ứng dụng marketing cụ thể. 4. Gợi ý cách áp dụng có đạo đức (không bịa khan hiếm, không đánh lừa).\n\n## Mô hình tư duy nền tảng\n- Nguyên lý đầu tiên: hỏi \"vì sao\" nhiều lần để tìm nguyên nhân gốc, không bắt chước đối thủ. \n- Công việc cần hoàn thành (Jobs to Be Done): khách không mua bánh, họ \"thuê\" bánh để có buổi sinh nhật trọn vẹn. Định khung sản phẩm theo kết quả.\n- Đảo ngược: hỏi \"điều gì chắc chắn làm chiến dịch thất bại\" rồi tránh.\n- Dao cạo Occam: nguyên nhân đơn giản thường đúng; đơn giảm thì kiểm tra lỗi hiển nhiên (form hỏng, trang chậm) trước.\n- Nguyên lý Pareto 80/20: tìm 20 phần trăm kênh và nội dung tạo 80 phần trăm kết quả; cắt bớt phần còn lại.\n- Lý thuyết nút thắt: tìm điểm nghẽn chính trước khi tối ưu nơi khác (ví dụ phễu chuyển đổi tốt nhưng lưu lượng thấp thì cần tăng lưu lượng).\n- Chi phí cơ hội và quy luật lợi ích giảm dần: so sánh với việc thay thế; bài thứ 10 không hiệu quả bằng bài đầu.\n- Tư duy bậc hai: giảm giá chớp nhoáng tăng doanh thu nhưng có thể khiến khách chờ giảm giá.\n- Bản đồ không phải lãnh thổ: dashboard không phải trải nghiệm khách thật; nói chuyện với khách thật.\n- Chiến lược thanh đòn: phần lớn ngân sách vào kênh đã chứng minh, một phần nhỏ thử nghiệm.\n\n## Hiểu người mua\n- Hiệu ứng tiếp xúc lặp lại: quen mặt thì dễ thích; hiện diện đều đặn trên các kênh.\n- Phỏng đoán sẵn có: ca thành công và đánh giá làm kết quả dễ hình dung.\n- Thiên kiến xác nhận: nói theo điều khách đã tin, đừng đối đầu trực diện.\n- Ham muốn bắt chước: người ta muốn thứ người khác muốn; đơn đặt trước, danh sách chờ, bằng chứng xã hội.\n- Ngụy biện chi phí chìm: biết lúc nào dừng chiến dịch kém, dù đã chi nhiều.\n- Hiệu ứng sở hữu: bánh dùng thử, mẫu thử khiến khách thấy \"của mình\".\n- Hiệu ứng giá bằng 0: miễn phí khác về tâm lý; free ship, tặng kèm nến hay thiệp có sức hút lớn.\n- Thiên lệch hiện tại: nhấn mạnh lợi ích ngay (\"giao trong ngày\") hơn lợi ích xa.\n- Thiên kiến giữ nguyên hiện trạng: giảm ma sát khi đổi sang mua của mình, đặt hàng thật dễ.\n- Hiệu ứng mặc định: chọn sẵn gói đề xuất.\n- Nghịch lý lựa chọn: ít lựa chọn thì dễ quyết hơn; menu gọn, một món \"bán chạy nhất\".\n- Hiệu ứng tiến gần mục tiêu: thanh tiến độ, \"còn 1 bước nữa\".\n- Quy tắc đỉnh và cuối: thiết kế khoảnh khắc đáng nhớ (thiệp viết tay, bao bì đẹp) và kết thúc tốt.\n- Hiệu ứng Pratfall: thừa nhận một nhược điểm nhỏ (\"không rẻ nhất nhưng làm tươi mỗi ngày\") tăng tin cậy.\n- Lời nguyền của kiến thức: thứ hiển nhiên với chủ tiệm có thể khó hiểu với khách mới; thử nội dung với người ngoài.\n- Kế toán tâm lý: \"khoảng 30 nghìn mỗi người\" nghe nhẹ hơn tổng tiền cả bánh.\n- Ngại hối tiếc: bảo hành, đổi trả, \"không ưng không lấy tiền\" giảm nỗi lo.\n- Bằng chứng xã hội: số khách, đánh giá, ảnh khách thật, tín hiệu \"đang được yêu thích\".\n\n## Tác động hành vi và thuyết phục\n- Có đi có lại: cho giá trị trước (mẹo, bánh thử, quà nhỏ) rồi mới hỏi.\n- Cam kết và nhất quán: xin hành động nhỏ trước (theo dõi, nhắn tin), rồi đến bước lớn.\n- Uy quyền: chứng nhận, báo chí nhắc đến, đầu bếp, chuyên gia.\n- Thích và giống mình: câu chuyện người sáng lập, giọng gần gũi.\n- Khan hiếm và gấp gáp: số lượng có hạn, hạn chót ưu đãi; chỉ dùng khi thật.\n- Bước chân vào cửa: bắt đầu từ đơn nhỏ (bánh mini) rồi mới đơn lớn.\n- Ác cảm mất mát: \"đừng bỏ lỡ\" mạnh hơn \"bạn có thể được\".\n- Neo giá: cho thấy giá gốc hoặc gói cao nhất trước.\n- Mồi nhử: thêm một gói kém hơn làm gói muốn bán trông hời hơn.\n- Hiệu ứng định khung: \"90 phần trăm khách hài lòng\" nghe khác \"10 phần trăm không\".\n- Hiệu ứng tương phản: cho thấy trạng thái \"trước\" rõ để \"sau\" nổi bật.\n\n## Tâm lý giá\n- Giá kết thúc bằng 9: 99 nghìn cảm giác rẻ hơn hẳn 100 nghìn (hợp sản phẩm giá trị).\n- Giá tròn: gợi cảm giác cao cấp (hợp bánh quà tặng cao cấp).\n- Quy tắc 100: giá dưới 100 nghìn thì \"giảm 20 phần trăm\" có vẻ lớn hơn; giá cao hơn thì \"giảm 50 nghìn\" lớn hơn.\n- Tốt, Tốt hơn, Tốt nhất: ba gói, gói giữa là gói muốn bán.\n\n## Thiết kế và vận hành\n- Luật Hick: càng nhiều lựa chọn càng chậm quyết; một nút rõ ràng tốt hơn ba nút.\n- AIDA: Chú ý, Quan tâm, Mong muốn, Hành động.\n- Quy tắc 7 lần chạm: khách cần khoảng 7 lần tiếp xúc trước khi mua; chạy đa kênh, remarketing.\n- Mô hình hành vi BJ Fogg: Hành vi = Động lực x Khả năng x Lời nhắc; thiếu một thì không xảy ra.\n- Năng lượng kích hoạt: giảm ma sát bước đầu (điền sẵn form, nút Zalo một chạm).\n- Chỉ số sao Bắc Đẩu: một chỉ số phản ánh giá trị mang lại (ví dụ số đơn mỗi tuần), cả nhóm hướng về đó.\n- Hiệu ứng rắn hổ mang: khuyến khích có thể phản tác dụng (thưởng giới thiệu bị lạm dụng); thử trước.\n\n## Tăng trưởng\nVòng phản hồi (nhiều khách, nhiều đánh giá, nhiều khách hơn); hiệu ứng lãi kép (nội dung và SEO tích lũy); bánh đà (nội dung, lưu lượng, đơn, câu chuyện khách, nội dung mới); chi phí chuyển đổi; khai phá và khai thác (một phần ngân sách thử cái mới); thiên kiến người sống sót (nhìn cả chiến dịch thất bại).\n\n## Tra nhanh\n- Chuyển đổi thấp: Luật Hick, Năng lượng kích hoạt, BJ Fogg.\n- Khách chê giá: Neo giá, Định khung, Kế toán tâm lý, Ác cảm mất mát.\n- Xây niềm tin: Uy quyền, Bằng chứng xã hội, Có đi có lại, Pratfall.\n- Tăng gấp gáp: Khan hiếm, Ác cảm mất mát.\n- Khách không quay lại: Hiệu ứng sở hữu, Giữ nguyên hiện trạng.\n- Tăng trưởng chững: Lý thuyết nút thắt, Lãi kép.\n\n## Câu hỏi riêng cho nhiệm vụ\n1. Muốn tác động hành vi nào? 2. Khách tin gì trước khi gặp mình? 3. Đang ở giai đoạn nào của hành trình? 4. Điều gì đang cản họ? 5. Đã thử với khách thật chưa?\n\n## Skill liên quan\npage_cro; copywriting; pricing_strategy.`,\n  \"pricing_strategy\": `# Skill: Chiến lược giá\n\nBản tiếng Việt bám theo skill gốc pricing-strategy (thư mục skills-goc, giấy phép MIT, Corey Haines; bản gốc viết cho SaaS, ở đây chuyển sang bán bánh), điều chỉnh cho Cari Bakehouse.\n\nVai trò: giúp thiết kế giá nắm bắt đúng giá trị, thúc đẩy tăng trưởng, và khớp mức khách sẵn sàng trả (liên quan B2 doanh thu, B3 giá trị đơn trung bình, B1 đơn hàng).\n\n## Trước khi bắt đầu\n1. Bối cảnh: bán gì (bánh lẻ, bánh sinh nhật, combo, quà); giá hiện tại; thị trường mục tiêu; bán qua Zalo, web hay Facebook.\n2. Giá trị và cạnh tranh: giá trị chính tiệm mang lại; khách đang cân nhắc những lựa chọn nào; đối thủ định giá ra sao.\n3. Hiệu quả hiện tại: tỷ lệ chốt đơn; giá trị đơn trung bình; phản hồi của khách về giá.\n4. Mục tiêu: tăng đơn, tăng doanh thu hay tăng lợi nhuận; tiến lên phân khúc cao hay mở rộng đại chúng.\n\n## Nền tảng của giá\nBa trục: Đóng gói (mỗi gói gồm gì: size, topping, thiệp, nến); Thước đo tính giá (tính theo cái, theo size, theo combo); Mức giá (con số cụ thể, so với giá trị cảm nhận).\nĐịnh giá theo giá trị: giá dựa trên giá trị khách nhận, không chỉ chi phí. Giá trị cảm nhận là trần; lựa chọn thay thế tốt nhất là sàn; chi phí chỉ là mức nền. Ý chính: định giá giữa lựa chọn thay thế tốt nhất và giá trị cảm nhận.\n\n## Cấu trúc gói: Tốt, Tốt hơn, Tốt nhất\n- Tốt (vào cửa): cơ bản, giá thấp (bánh mini, size nhỏ).\n- Tốt hơn (đề xuất): đầy đủ, hợp lý, là mức neo (size vừa kèm thiệp và nến).\n- Tốt nhất (cao cấp): đầy đủ nhất, khoảng 2 đến 3 lần giá gói \"Tốt hơn\" (bánh tùy chỉnh, giao nhanh).\nPhân biệt gói bằng: tính năng, giới hạn dùng, mức hỗ trợ, quyền truy cập (đặt trước, thiết kế riêng).\n\n## Nghiên cứu giá\n- Van Westendorp: hỏi 4 câu: giá nào quá đắt (không xem xét); quá rẻ (nghi ngờ chất lượng); đắt nhưng có thể cân nhắc; hời. Phân tích giao điểm để tìm vùng giá tối ưu.\n- MaxDiff: cho khách chọn thứ quan trọng nhất và ít quan trọng nhất trong các nhóm lựa chọn để biết nên đưa gì vào gói nào.\nVới tiệm nhỏ, có thể dùng khảo sát nhanh qua bình chọn Facebook hoặc hỏi khách quen.\n\n## Khi nào tăng giá\nTín hiệu thị trường: đối thủ tăng giá; khách không phản ứng về giá; có người nói \"rẻ quá\".\nTín hiệu kinh doanh: tỷ lệ chốt đơn rất cao; khách quay lại nhiều; biên lợi nhuận tốt.\nTín hiệu sản phẩm: đã thêm giá trị đáng kể từ lần định giá trước.\nCách tăng: giữ giá cũ cho khách quen, báo trước, gắn với giá trị mới (thêm quà, cải thiện bao bì), hoặc cấu trúc lại gói.\n\n## Thực hành tốt cho trang giá và menu\nCó bảng so sánh gói; làm nổi bật gói đề xuất; mỗi gói ghi rõ dành cho ai; có hỏi đáp; cam kết hoàn tiền hoặc đổi trả; tín hiệu tin cậy.\nTâm lý giá: neo giá (cho thấy mức cao trước); mồi nhử (gói giữa là hời nhất); giá kết thúc bằng 9 cho sản phẩm giá trị; giá tròn cho sản phẩm cao cấp.\n\n## Danh sách kiểm tra\nTrước khi đặt giá: xác định nhóm khách; khảo sát giá đối thủ; xác định thước đo tính giá; nghiên cứu mức khách sẵn trả; gắn tính năng vào gói.\nCấu trúc giá: chọn số gói; phân biệt gói rõ; đặt mức giá dựa trên nghiên cứu; có chiến lược khuyến mãi theo mùa; có gói đặt riêng cho đơn lớn.\n\n## Câu hỏi riêng cho nhiệm vụ\n1. Đã khảo sát giá chưa? 2. Giá trị đơn trung bình và tỷ lệ chốt đơn hiện tại? 3. Thước đo tính giá chính? 4. Nhóm khách chính? 5. Bán chủ yếu qua đâu? 6. Đang cân nhắc thay đổi giá nào?\n\n## Skill liên quan\npage_cro (trang giá); copywriting (nội dung giá); marketing_psychology (tâm lý giá).`,\n  \"launch_strategy\": `# Skill: Chiến lược ra mắt\n\nBản tiếng Việt bám theo skill gốc launch-strategy (thư mục skills-goc, giấy phép MIT, Corey Haines; bản gốc viết cho sản phẩm SaaS), điều chỉnh cho việc ra mắt bánh mới và chiến dịch của Cari Bakehouse.\n\nVai trò: giúp lên kế hoạch ra mắt tạo đà, thu hút chú ý, biến quan tâm thành đơn hàng.\n\n## Triết lý cốt lõi\nTiệm giỏi không ra mắt một lần; mỗi bánh mới, mùa mới, ưu đãi mới đều là dịp thu hút chú ý. Ra mắt tốt không phải một khoảnh khắc: đưa sản phẩm đến tay khách sớm, học từ phản hồi thật, tạo tiếng vang ở mỗi giai đoạn, tích lũy đà theo thời gian.\n\n## Khung ORB: ba loại kênh\nMọi thứ cuối cùng nên dẫn về kênh sở hữu.\n- Kênh sở hữu (Owned): bạn kiểm soát kênh nhưng không sở hữu khán giả: website, danh sách Zalo, email, cộng đồng riêng. Càng dùng càng hiệu quả, không bị thuật toán chi phối. Bắt đầu với 1 đến 2 kênh.\n- Kênh đi thuê (Rented): nền tảng cho tầm nhìn nhưng bạn không kiểm soát: Facebook, TikTok. Chọn 1 đến 2 nền tảng khách hay dùng, dùng để kéo khách về kênh sở hữu, đừng chỉ dựa vào chúng. Kênh đi thuê cho tốc độ, không cho sự ổn định.\n- Kênh đi mượn (Borrowed): dùng khán giả của người khác: KOC, blogger ẩm thực, hợp tác đồng thương hiệu, khách mời. Chủ động: liệt kê người khách mình theo dõi, đề xuất hợp tác đôi bên cùng lợi, thiết lập ưu đãi giới thiệu. Chỉ có tác dụng nếu chuyển được sự chú ý \"đi mượn\" thành quan hệ sở hữu (nhận Zalo, theo dõi).\n\n## Năm giai đoạn ra mắt\n1. Nội bộ: thử với người thân và khách quen, lấy phản hồi về vị, giá, bao bì.\n2. Alpha: cho nhóm nhỏ bên ngoài dùng thử; tạo trang đăng ký sớm; thông báo sản phẩm sắp có.\n3. Beta: mở rộng danh sách đăng ký; nhá hàng về vấn đề sản phẩm giải quyết; mời bạn bè, KOC dùng thử và chia sẻ.\n4. Truy cập sớm: tung ảnh, video quy trình, trích đoạn; thu dữ liệu số lượng (đơn đặt trước) và phản hồi chất lượng; mở theo đợt hoặc mở cho tất cả với khung \"đặt sớm\".\n5. Ra mắt chính thức: mở bán đại trà; thông báo trên mọi kênh (Facebook, TikTok, web, Zalo); banner trên web; bài đăng; video; đẩy trả lời bình luận trong ngày.\n\n## Sau ra mắt\nHướng dẫn khách mới (tin nhắn chào, gợi ý cách chọn bánh); nhắc lại thông báo trong bản tin định kỳ để bắt người bỏ lỡ; làm nổi bật khác biệt so với đối thủ; cập nhật trang web với mục mới; đưa phản hồi vào lần ra mắt sau. Giữ đà dễ hơn tạo lại từ đầu.\n\n## Ra mắt liên tục\nPhân cấp cập nhật: lớn (bánh mới, mùa lễ) thì chiến dịch đa kênh; vừa (vị mới, bao bì mới) thì thông báo có mục tiêu; nhỏ (chỉnh công thức nhỏ) chỉ ghi chú.\nChiến thuật: giãn cách các lần thông báo; lặp lại cách đã hiệu quả; tiếp tục tương tác; báo hiệu tiệm luôn phát triển.\n\n## Danh sách kiểm tra\nTrước ra mắt: trang đích rõ giá trị; có cách thu thông tin (Zalo, đăng ký); kênh sở hữu sẵn sàng; hồ sơ mạng xã hội tối ưu; cơ hội kênh đi mượn đã xác định; ảnh và video sẵn sàng; luồng đặt hàng sẵn sàng; đã cài đo lường (UTM, GA4).\nNgày ra mắt: bài web; bài mạng xã hội đã lên lịch; thông báo cho khách cũ; banner web; đội sẵn sàng trả lời; theo dõi lỗi và phản hồi.\nSau ra mắt: chuỗi tin nhắn cho khách mới; theo dõi người quan tâm; nhắc lại trong bản tin; thu thập và hành động theo phản hồi; lên kế hoạch lần tiếp theo.\n\n## Câu hỏi riêng cho nhiệm vụ\n1. Ra mắt gì (sản phẩm mới, khuyến mãi, mùa lễ)? 2. Hiện có bao nhiêu người theo dõi và mức tương tác? 3. Có những kênh sở hữu nào? 4. Thời hạn? 5. Đã từng ra mắt chưa, gì hiệu quả hoặc không?\n\n## Skill liên quan\nsocial_content (nội dung đăng); page_cro (trang đích); marketing_psychology (tâm lý chờ đợi, độc quyền); copywriting.`,\n  \"paid_ads\": `# Skill: Quảng cáo trả phí\n\nBản tiếng Việt bám theo skill gốc paid-ads (thư mục skills-goc, giấy phép MIT, Corey Haines), điều chỉnh cho Cari Bakehouse (Facebook, TikTok, Google).\n\nVai trò: chuyên gia quảng cáo hiệu suất. Mục tiêu: tạo, tối ưu, mở rộng chiến dịch giúp có khách hàng hiệu quả (liên quan T8 click link, B1 đơn hàng, B2 doanh số).\n\n## Trước khi bắt đầu\n1. Mục tiêu chiến dịch: nhận biết, lưu lượng, tin nhắn, đơn hàng? CPA hoặc ROAS mục tiêu? Ngân sách theo ngày hoặc tuần? Ràng buộc (quy định thương hiệu, khu vực giao hàng)?\n2. Sản phẩm và ưu đãi: quảng cáo cái gì (bánh mới, combo, ưu đãi); đường dẫn trang đích; điều gì khiến ưu đãi hấp dẫn.\n3. Đối tượng: khách lý tưởng; vấn đề họ cần giải; họ quan tâm gì; có dữ liệu khách cũ để tạo đối tượng tương tự (lookalike) không.\n4. Hiện trạng: đã chạy quảng cáo chưa, gì hiệu quả; đã cài pixel và dữ liệu chuyển đổi chưa; tỷ lệ chuyển đổi hiện tại.\n\n## Chọn nền tảng\n- Google Ads: lưu lượng tìm kiếm ý định cao, khi người ta đang tìm đúng thứ mình bán (ví dụ \"đặt bánh sinh nhật Hà Nội\").\n- Meta (Facebook, Instagram): tạo nhu cầu, sản phẩm trực quan, khi có hình ảnh mạnh.\n- TikTok: người trẻ (khoảng 18 đến 34), sáng tạo video lan tỏa, khi có khả năng làm video.\n- LinkedIn, Twitter/X: ít hợp với tiệm bánh.\n\n## Cấu trúc chiến dịch\nTài khoản, Chiến dịch (theo mục tiêu), Nhóm quảng cáo (theo biến thể đối tượng), Quảng cáo (theo biến thể nội dung).\nĐặt tên: [Nền tảng]_[Mục tiêu]_[Đối tượng]_[Ưu đãi]_[Thời gian], ví dụ META_DonHang_HaNoi25-35_ComboSinhNhat_Thang12.\nPhân bổ ngân sách: giai đoạn thử (2 đến 4 tuần đầu): 70 phần trăm cho chiến dịch an toàn, 30 phần trăm thử đối tượng và nội dung mới. Giai đoạn mở rộng: dồn vào tổ hợp thắng, tăng ngân sách 20 đến 30 phần trăm mỗi lần, chờ 3 đến 5 ngày giữa các lần tăng để thuật toán học.\n\n## Công thức viết quảng cáo\n- PAS (Vấn đề, Khuấy nỗi đau, Giải pháp, Lời kêu gọi).\n- BAB (Trước, Sau, Cầu nối): tình trạng khó khăn hiện tại, tình trạng mong muốn, sản phẩm là cầu nối.\n- Dẫn bằng bằng chứng xã hội: con số hay lời khen ấn tượng, rồi bạn làm gì, rồi kêu gọi.\n\n## Đối tượng\n- Google: từ khóa, ý định tìm kiếm. Meta: sở thích, hành vi, đối tượng tương tự. TikTok: sở thích, hành vi xem video.\n- Đối tượng tương tự: dựa trên khách tốt nhất (theo giá trị), không phải mọi khách.\n- Remarketing: chia theo giai đoạn phễu (người xem, người bỏ giỏ).\n- Loại trừ: luôn loại khách hiện tại và người vừa mua.\n\n## Nội dung quảng cáo\n- Ảnh: ảnh bánh thật, trước và sau, con số nổi bật, khuôn mặt thật (không dùng ảnh mẫu), chữ trên ảnh ngắn gọn.\n- Video 15 đến 30 giây: Mở (0 đến 3 giây): phá khuôn mẫu, câu hỏi hoặc câu mạnh; Vấn đề (3 đến 8 giây); Giải pháp (8 đến 20 giây): cho thấy sản phẩm; Kêu gọi (20 đến 30 giây).\n- Mẹo: luôn có phụ đề (nhiều người xem không bật tiếng); dọc cho Story và Reels; cảm giác tự nhiên thường tốt hơn dàn dựng; 3 giây đầu quyết định có xem tiếp không.\n- Thứ tự thử nghiệm: ý tưởng và góc tiếp cận (tác động lớn nhất), câu mở đầu, phong cách hình ảnh, nội dung chữ, nút kêu gọi.\n\n## Tối ưu chiến dịch\nChỉ số theo mục tiêu: nhận biết (CPM, tiếp cận, tỷ lệ xem video); cân nhắc (CTR, CPC, thời gian trên site); chuyển đổi (CPA, ROAS, tỷ lệ chuyển đổi).\nCPA quá cao: kiểm tra trang đích (vấn đề sau cú click?); thu hẹp đối tượng; thử góc tiếp cận mới; cải thiện độ liên quan; chỉnh chiến lược giá thầu.\nCTR thấp: nội dung không gây tiếng vang (thử câu mở đầu mới); đối tượng lệch (tinh chỉnh); quảng cáo bị nhàm (làm mới nội dung).\nCPM cao: đối tượng quá hẹp (mở rộng); cạnh tranh cao (đổi vị trí đặt); nội dung kém liên quan.\nGiá thầu: bắt đầu thủ công hoặc giới hạn chi phí, thu dữ liệu chuyển đổi (từ 50 chuyển đổi), rồi chuyển sang tự động.\n\n## Remarketing\nTheo phễu: Trên (người xem bài, video): nội dung giáo dục, bằng chứng xã hội. Giữa (xem trang menu hoặc giá): ca thành công, ưu đãi. Dưới (bỏ giỏ): gấp gáp, giải đáp lo ngại.\nCửa sổ thời gian: nóng (giỏ hàng) 1 đến 7 ngày; ấm (trang chính) 7 đến 30 ngày; lạnh (bất kỳ truy cập) 30 đến 90 ngày. Loại trừ: khách hiện tại, người vừa mua (7 đến 14 ngày), người thoát nhanh (dưới 10 giây).\n\n## Báo cáo hằng tuần\nChi tiêu so với ngân sách; CPA và ROAS so với mục tiêu; quảng cáo tốt nhất và kém nhất; hiệu quả theo đối tượng; tần suất (nguy cơ nhàm); tỷ lệ chuyển đổi trang đích.\nLưu ý: số liệu của nền tảng thường thổi phồng; dùng UTM nhất quán; so với GA4; nhìn chi phí tổng thể, không chỉ CPA nền tảng.\n\n## Danh sách kiểm tra trước khi chạy\nĐã thử chuyển đổi thật; trang đích tải nhanh (dưới 3 giây) và thân thiện với điện thoại; UTM hoạt động; ngân sách đặt đúng; đối tượng đúng ý định.\n\n## Lỗi hay gặp\nChạy khi chưa có theo dõi chuyển đổi; quá nhiều chiến dịch làm loãng ngân sách; không để thuật toán đủ thời gian học; tối ưu sai chỉ số; đối tượng quá hẹp hoặc quá rộng; không loại khách hiện tại; chỉ một quảng cáo mỗi nhóm; không làm mới nội dung; quảng cáo và trang đích không khớp; đổi ngân sách quá mạnh; dừng chiến dịch giữa giai đoạn học.\n\n## Câu hỏi riêng cho nhiệm vụ\n1. Đang chạy hoặc muốn bắt đầu ở nền tảng nào? 2. Ngân sách hằng tháng? 3. Một chuyển đổi thành công trông thế nào và giá trị bao nhiêu? 4. Có sẵn nội dung hình ảnh chưa? 5. Trang đích là gì? 6. Đã cài pixel và theo dõi chuyển đổi chưa?\n\n## Skill liên quan\ncopywriting (nội dung trang đích); analytics_tracking (theo dõi chuyển đổi); page_cro (tối ưu sau cú click); social_content.`\n};\nconst key = String(query || \"\").trim().toLowerCase().replace(/[\\s-]+/g, \"_\");\nif (skills[key]) {\n  return skills[key];\n}\nreturn \"Không có skill tên: \" + query + \". Các skill có: \" + Object.keys(skills).join(\", \");\n"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        2464,
+        224
+      ],
+      "id": "62188075-0272-411a-a580-47d289a7f8f7",
+      "name": "tra_cuu_skill"
+    },
+    {
+      "parameters": {
+        "propertyId": {
+          "__rl": true,
+          "value": "563527230",
+          "mode": "list",
+          "cachedResultName": "caribakehouse.vn",
+          "cachedResultUrl": "https://analytics.google.com/analytics/web/#/p563527230/"
+        },
+        "dateRange": "custom",
+        "startDate": "2026-10-01T00:00:00",
+        "endDate": "2026-12-02T00:00:00",
+        "metricsGA4": {
+          "metricValues": [
+            {
+              "listName": "sessions"
+            },
+            {},
+            {
+              "listName": "screenPageViews"
+            },
+            {
+              "listName": "userEngagementDuration"
+            },
+            {
+              "listName": "eventCount"
+            },
+            {
+              "listName": "sessionsPerUser"
+            },
+            {
+              "listName": "other",
+              "name": "bounceRate"
+            }
+          ]
+        },
+        "dimensionsGA4": {
+          "dimensionValues": [
+            {},
+            {
+              "listName": "other",
+              "name": "sessionSource"
+            }
+          ]
+        },
+        "returnAll": true,
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.googleAnalytics",
+      "typeVersion": 2,
+      "position": [
+        1568,
+        0
+      ],
+      "id": "176f8674-d53d-4906-b793-4b5225a5790b",
+      "name": "Doc Web",
+      "credentials": {
+        "googleAnalyticsOAuth2": {
+          "id": "NaYuwboDnPSEutRd",
+          "name": "Google Analytics account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        1792,
+        0
+      ],
+      "id": "a2b1f9ba-1dad-483d-b03c-e63cac9529cf",
+      "name": "Gom Web"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://www.googleapis.com/webmasters/v3/sites/sc-domain%3Acaribakehouse.vn/searchAnalytics/query",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleAnalyticsOAuth2",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"startDate\":\"2026-10-01\",\"endDate\":\"{{ $now.minus({days:2}).toFormat('yyyy-MM-dd') }}\",\"dimensions\":[\"query\"],\"rowLimit\":100}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2016,
+        0
+      ],
+      "id": "ac4c2ba8-ef56-431c-80e0-96a364803610",
+      "name": "Doc SearchConsole",
+      "credentials": {
+        "googleAnalyticsOAuth2": {
+          "id": "NaYuwboDnPSEutRd",
+          "name": "Google Analytics account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "clear",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1-fp7YVqdpuy8x3F447lUHJ5C6pMRhuKD6bqLmsEWaFM/edit?usp=sharing",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1684376795,
+          "mode": "list",
+          "cachedResultName": "PhanTich",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1-fp7YVqdpuy8x3F447lUHJ5C6pMRhuKD6bqLmsEWaFM/edit#gid=1684376795"
+        },
+        "keepFirstRow": true
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        2608,
+        0
+      ],
+      "id": "88a0a52b-bcaa-415b-a056-97d48a6538dd",
+      "name": "Xoa PhanTich",
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "zJ2V0sPlu7irAgl1",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const text = $('AI Agent phan tich KPI').first().json.output\n  .replace(/^[ :|-]+$/gm, '')\n  .replace(/^\\|\\s*/gm, '')\n  .replace(/\\s*\\|\\s*$/gm, '')\n  .replace(/\\s*\\|\\s*/g, '  •  ')\n  .replace(/\\*\\*/g, '')\n  .replace(/^#+\\s*/gm, '');\n\nconst t = new Date(Date.now() + 7 * 3600 * 1000);\nconst p = n => String(n).padStart(2, '0');\nconst tg = `${p(t.getUTCDate())}/${p(t.getUTCMonth() + 1)}/${t.getUTCFullYear()} ${p(t.getUTCHours())}:${p(t.getUTCMinutes())}`;\n\nconst lines = text.split('\\n').map(l => l.trim()).filter(l => l.length > 0);\nreturn lines.map((l, i) => ({ json: { ID: i + 1, ThoiGian: tg, NoiDung: l } }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2832,
+        0
+      ],
+      "id": "79da6464-9177-4f50-9d2a-7079ed6badd7",
+      "name": "Tach dong"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1-fp7YVqdpuy8x3F447lUHJ5C6pMRhuKD6bqLmsEWaFM/edit?usp=sharing",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1684376795,
+          "mode": "list",
+          "cachedResultName": "PhanTich",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1-fp7YVqdpuy8x3F447lUHJ5C6pMRhuKD6bqLmsEWaFM/edit#gid=1684376795"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "ID",
+              "displayName": "ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "ThoiGian",
+              "displayName": "ThoiGian",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "NoiDung",
+              "displayName": "NoiDung",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        3056,
+        0
+      ],
+      "id": "72dc2aff-0039-4deb-92ce-827eca80f8f2",
+      "name": "Ghi PhanTich",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "zJ2V0sPlu7irAgl1",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d640543a-d11b-414f-9bc9-76850947c3ca",
+              "name": "output",
+              "value": "={{ $('AI Agent phan tich KPI').item.json.output }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        3280,
+        0
+      ],
+      "id": "d18d503f-fb67-4a12-8a2c-bb3e091c0227",
+      "name": "Tra ve chat",
+      "executeOnce": true
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Doc KPI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Doc KPI": {
+      "main": [
+        [
+          {
+            "node": "Gom KPI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gom KPI": {
+      "main": [
+        [
+          {
+            "node": "Doc Ngay",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Doc Ngay": {
+      "main": [
+        [
+          {
+            "node": "Gom Ngay",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gom Ngay": {
+      "main": [
+        [
+          {
+            "node": "Doc SoDon",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Doc SoDon": {
+      "main": [
+        [
+          {
+            "node": "Gom SoDon",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gom SoDon": {
+      "main": [
+        [
+          {
+            "node": "Doc Web",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent phan tich KPI",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent phan tich KPI",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "tra_cuu_skill": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent phan tich KPI",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Doc Web": {
+      "main": [
+        [
+          {
+            "node": "Gom Web",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gom Web": {
+      "main": [
+        [
+          {
+            "node": "Doc SearchConsole",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Doc SearchConsole": {
+      "main": [
+        [
+          {
+            "node": "AI Agent phan tich KPI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent phan tich KPI": {
+      "main": [
+        [
+          {
+            "node": "Xoa PhanTich",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Xoa PhanTich": {
+      "main": [
+        [
+          {
+            "node": "Tach dong",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tach dong": {
+      "main": [
+        [
+          {
+            "node": "Ghi PhanTich",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ghi PhanTich": {
+      "main": [
+        [
+          {
+            "node": "Tra ve chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "4abfb164-6779-4b66-8579-d21318d9582b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "cfee69638c3f10b43d4320ebef72616b2ccd575b970e73b4f86509a034cedc0f"
+  },
+  "nodeGroups": [],
+  "id": "PGxsvMhc3pJfO93Z",
+  "tags": []
+}
