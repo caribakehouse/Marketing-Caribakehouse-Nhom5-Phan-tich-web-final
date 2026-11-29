@@ -8,7 +8,7 @@ Bài tập lớn môn Internet Marketing. Dự án marketing cho tiệm bánh **
 |---|---|
 | Báo cáo Looker Studio (dữ liệu cập nhật tự động) | https://datastudio.google.com/reporting/d417b5d0-ae8d-4cba-a271-09b16a4fe2e4 |
 | Google Sheets dữ liệu KPI | https://docs.google.com/spreadsheets/d/1-fp7YVqdpuy8x3F447lUHJ5C6pMRhuKD6bqLmsEWaFM/edit?usp=sharing |
-| Workflow n8n (2 agent: tư vấn khách và phân tích, đề xuất) | `cari-bakehouse-agent.json` trong repo này |
+| Workflow n8n (2 agent: tư vấn khách và phân tích, đề xuất) | `Cari-bakehouse-agent.json` trong repo này |
 
 ## Gồm những gì
 
@@ -18,7 +18,7 @@ Bài tập lớn môn Internet Marketing. Dự án marketing cho tiệm bánh **
 | `skills/` | 10 skill đã dịch và rút gọn sang tiếng Việt, bám theo cấu trúc bản gốc, chỉnh cho Cari Bakehouse; đây là bản agent dùng thật |
 | `prompts/system-message.md` | Prompt (System Message) của AI Agent |
 | `n8n-code-tool/` | Công cụ `tra_cuu_skill` gồm toàn bộ 10 skill, và script tạo ra nó |
-| `cari-bakehouse-agent.json` | File workflow n8n đã xuất (không chứa mật khẩu hay API key) |
+| `Cari-bakehouse-agent.json` | File workflow n8n đã xuất (không chứa mật khẩu hay API key) |
 | `data-mau/kpi.csv` | Mẫu dữ liệu KPI xuất từ tab KPI trong Google Sheets |
 
 ## Cách hoạt động
