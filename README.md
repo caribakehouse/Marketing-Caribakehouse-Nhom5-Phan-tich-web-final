@@ -6,8 +6,8 @@ Bài tập lớn môn Internet Marketing. Dự án marketing cho tiệm bánh **
 
 | Nội dung | Link |
 |---|---|
-| Báo cáo Looker Studio (dữ liệu cập nhật tự động) | [DÁN LINK LOOKER STUDIO] |
-| Google Sheets dữ liệu KPI | [DÁN LINK GOOGLE SHEETS] |
+| Báo cáo Looker Studio (dữ liệu cập nhật tự động) | https://datastudio.google.com/reporting/d417b5d0-ae8d-4cba-a271-09b16a4fe2e4 |
+| Google Sheets dữ liệu KPI | https://docs.google.com/spreadsheets/d/1-fp7YVqdpuy8x3F447lUHJ5C6pMRhuKD6bqLmsEWaFM/edit?usp=sharing |
 | Workflow n8n (agent) | `n8n/workflow.json` trong repo này |
 
 ## Gồm những gì
