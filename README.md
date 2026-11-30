@@ -8,7 +8,8 @@ Bài tập lớn môn Internet Marketing. Dự án marketing cho tiệm bánh **
 |---|---|
 | Báo cáo Looker Studio (dữ liệu cập nhật tự động) | https://datastudio.google.com/reporting/d417b5d0-ae8d-4cba-a271-09b16a4fe2e4 |
 | Google Sheets dữ liệu KPI | https://docs.google.com/spreadsheets/d/1-fp7YVqdpuy8x3F447lUHJ5C6pMRhuKD6bqLmsEWaFM/edit?usp=sharing |
-| Workflow n8n (2 agent: tư vấn khách và phân tích, đề xuất) | `Cari-bakehouse-agent.json` trong repo này |
+| Workflow n8n phân tích KPI (agent chính) | `Cari Bakehouse - Phan tich KPI.json` trong repo này |
+| Workflow n8n ban đầu (2 agent: tư vấn khách và phân tích, đề xuất) | `Cari Bakehouse Agent.json` trong repo này |
 
 ## Gồm những gì
 
@@ -16,17 +17,19 @@ Bài tập lớn môn Internet Marketing. Dự án marketing cho tiệm bánh **
 |---|---|
 | `skills-goc/` | 10 skill marketing nguyên bản từ [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) (giấy phép MIT, kèm `LICENSE`) |
 | `skills/` | 10 skill đã dịch và rút gọn sang tiếng Việt, bám theo cấu trúc bản gốc, chỉnh cho Cari Bakehouse; đây là bản agent dùng thật |
-| `prompts/system-message.md` | Prompt (System Message) của AI Agent |
+| `prompts/system-message.md` | Prompt (System Message) của AI Agent phân tích KPI |
+| `prompts/prompts-xay-dung-web.md` | Bộ prompt xây dựng website caribakehouse.vn (Antigravity + Claude Code), 15 bước theo thứ tự làm |
 | `n8n-code-tool/` | Công cụ `tra_cuu_skill` gồm toàn bộ 10 skill, và script tạo ra nó |
-| `Cari-bakehouse-agent.json` | File workflow n8n đã xuất (không chứa mật khẩu hay API key) |
+| `Cari Bakehouse - Phan tich KPI.json` | Workflow n8n đã xuất, bản đang chạy (không chứa mật khẩu hay API key) |
+| `Cari Bakehouse Agent.json` | Workflow n8n bản đầu |
 | `data-mau/kpi.csv` | Mẫu dữ liệu KPI xuất từ tab KPI trong Google Sheets |
 
 ## Cách hoạt động
 
-1. Dữ liệu từ GA4, Search Console (tự động) và Facebook, TikTok, đơn hàng (nhập vào Google Sheets) được gom vào bảng KPI (19 KPI, có mục tiêu và thực tế). Looker Studio đọc bảng này để hiển thị báo cáo.
-2. Workflow n8n: kích hoạt (chat hoặc theo lịch) → đọc tab KPI trong Google Sheets → gom thành một danh sách → AI Agent.
-3. AI Agent so từng KPI với mục tiêu, chọn skill phù hợp cho KPI chưa đạt, gọi công cụ `tra_cuu_skill` để lấy hướng dẫn, rồi trả lời 4 mục: **Đánh giá chung; So với mục tiêu; Nguyên nhân; Biện pháp**. Mỗi nguyên nhân và biện pháp ghi rõ dựa trên skill nào.
-4. Kết quả được ghi vào tab PhanTich trong Google Sheets và hiển thị trong báo cáo Looker Studio.
+1. Dữ liệu từ GA4, Search Console (tự động) và Facebook, TikTok, đơn hàng (nhập vào Google Sheets) được gom vào bảng KPI (19 KPI, có mục tiêu và thực tế). Looker Studio đọc các bảng này để hiển thị báo cáo.
+2. Workflow n8n: kích hoạt bằng chat → đọc 3 tab trong Google Sheets (KPI, Ngay, SoDon) → đọc dữ liệu web trực tiếp từ **GA4** (sessions, người dùng, lượt xem trang, thời gian tương tác, tỷ lệ thoát...) và **Google Search Console** (từ khóa, lượt nhấp, lượt hiển thị, CTR, vị trí) → gom thành 5 bảng dữ liệu → AI Agent.
+3. AI Agent so từng KPI với mục tiêu, chọn skill phù hợp cho KPI chưa đạt, gọi công cụ `tra_cuu_skill` để lấy hướng dẫn, rồi trả lời theo mẫu báo cáo chính thức gồm 5 mục: **1. Tóm tắt điều hành; 2. Đánh giá kết quả KPI; 3. Phân tích dữ liệu web (GA4 và Search Console); 4. Nguyên nhân; 5. Biện pháp đề xuất**. Mỗi nguyên nhân và biện pháp ghi rõ dựa trên skill nào, không bịa số liệu.
+4. Kết quả được tách thành từng dòng và ghi vào tab **PhanTich** trong Google Sheets (mỗi lần chạy xóa nội dung cũ rồi ghi mới, nên không bị trùng). Looker Studio đọc tab này và hiển thị báo cáo phân tích ngay trong dashboard; chat cũng trả lại nguyên văn báo cáo.
 
 ## 10 skill đang dùng và gắn với KPI nào
 
@@ -43,13 +46,18 @@ Bài tập lớn môn Internet Marketing. Dự án marketing cho tiệm bánh **
 | `launch-strategy` | Ra mắt bánh mới, chiến dịch | T5, B1 |
 | `paid-ads` | Quảng cáo trả phí | T8, B1, B2 |
 
-Nguồn: bản gốc tiếng Anh để nguyên trong `skills-goc/`, tác giả Corey Haines, giấy phép MIT. Bản trong `skills/` là bản dịch và rút gọn từ bản gốc, bỏ phần dành riêng cho SaaS và gắn với KPI của tiệm. Khung 4 mục của báo cáo nằm trong `prompts/system-message.md`.
+Nguồn: bản gốc tiếng Anh để nguyên trong `skills-goc/`, tác giả Corey Haines, giấy phép MIT. Bản trong `skills/` là bản dịch và rút gọn từ bản gốc, bỏ phần dành riêng cho SaaS và gắn với KPI của tiệm. Mẫu báo cáo 5 mục nằm trong `prompts/system-message.md`.
 
 ## Cách chạy lại agent trong n8n
 
-1. Tạo workflow, nhập file `n8n/workflow.json` (Import from file), hoặc tự dựng: Chat Trigger → Google Sheets (đọc tab KPI) → Aggregate → AI Agent.
-2. Trong AI Agent: dán `prompts/system-message.md` vào Options → System Message; gắn Chat Model.
-3. Thêm Code Tool tên `tra_cuu_skill`, ngôn ngữ JavaScript, dán nội dung `n8n-code-tool/TRA_CUU_SKILL.js`; Description lấy trong `n8n-code-tool/DANH-SACH.md`.
-4. Gắn tài khoản Google Sheets và API của mô hình AI của bạn (file workflow không chứa thông tin đăng nhập).
-5. Bấm chat, gõ "Phân tích KPI" để chạy.
+1. Tạo workflow, nhập file `Cari Bakehouse - Phan tich KPI.json` (Import from file).
+2. Gắn tài khoản cho các node:
+   - **Google Sheets**: tài khoản có quyền sửa file Google Sheets dữ liệu KPI (cần ghi vào tab PhanTich).
+   - **Google Analytics** (node `Doc Web`): bật Google Analytics Data API; credential cần quyền `analytics.readonly`.
+   - **Search Console** (node `Doc SearchConsole`, HTTP Request): bật Search Console API; dùng chung credential Google trên, thêm quyền `webmasters.readonly`. Thay tên miền website của bạn trong địa chỉ gọi API.
+   - **Chat Model**: API key của mô hình AI (Gemini).
+   (File workflow không chứa thông tin đăng nhập.)
+3. Trong AI Agent: dán `prompts/system-message.md` vào Options → System Message.
+4. Thêm Code Tool tên `tra_cuu_skill`, ngôn ngữ JavaScript, dán nội dung `n8n-code-tool/TRA_CUU_SKILL.js`; Description lấy trong `n8n-code-tool/DANH-SACH.md`.
+5. Bấm chat, gõ "Phân tích KPI" để chạy. Sau khi chạy xong, vào Looker Studio bấm làm mới dữ liệu (Refresh) để thấy báo cáo mới.
 6. Muốn sửa skill: sửa `skills/<tên>/SKILL.md` rồi chạy `python3 n8n-code-tool/tao_tra_cuu_skill.py`, dán lại vào Code Tool.
